@@ -15,4 +15,5 @@ Ravelin is a C++-based library geared toward robotics development with the follo
 You should use Ravelin if one or more of the following applies to you:
 * You want to reduce programming errors by catching frame (pose) mismatches
 * You want to use the most robust matrix/vector arithmetic and linear algebraic implementation available
-* You are computing robot kinematics or dynamics  
+* You are computing robot kinematics or dynamics
+* You are programming for real-time systems (like control loops) and need to ensure that memory is not allocated during your real-time code
