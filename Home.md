@@ -1,1 +1,1 @@
-Welcome to the Ravelin wiki!
+See [What is Ravelin?](What is Ravelin?)
