@@ -1,21 +1,15 @@
-## Data types
+[Data types](Data types)
 
-## Origin and Vector types
+[Origin and Vector types](Origin and Vector Types)
 
-## Orientations
+[Orientations](Orientations)
 
-## Poses and transforms
+[Poses and transforms](Poses and transforms)
 
+[Spatial quantities and spatial arithmetic](Spatial quantities and spatial arithmetic)
 
+[Dynamically sized matrices and vectors](Dynamically sized matrices and vectors)
 
-## Spatial quantities and spatial arithmetic
+[Linear algebra](Linear algebra)
 
-
-
-## Dynamically sized matrices and vectors
-
-## Linear algebra
-
-
-## Exceptions
-
+[Exceptions](Exceptions)
