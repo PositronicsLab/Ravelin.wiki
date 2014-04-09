@@ -7,11 +7,11 @@ How to make sure that real-time performance is ensured
 
 ### General matrices
 
-Inverts a square matrix:
+_Inverts a square matrix:_
 
     template <typename X> X& LinAlgx::invert(X& A);
 
-Solves a system of linear equations AX=B for X:
+_Solves a system of linear equations AX=B for X:_
 
     template <typename X, typename Y> Y& LinAlgx::solve_fast(X& A, Y& XB);
 
