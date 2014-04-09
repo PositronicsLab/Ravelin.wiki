@@ -1,18 +1,57 @@
+Some functions are static, some use work
+How to make sure that real-time performance is ensured
 
-### Tridiagonal solving
-
-### Symmetric positive-definite factorization and systems
-
-### LDL^T factorization, inversion, and solving
+### General matrices
+    X& invert(X& A)
+    Y& solve_fast(X& A, Y& XB)
 
 ### LU factorization, inversion, and solving
+    static bool factor_LU(X& A, std::vector<int>& pivwork)
+    static X& inverse_LU(X& M, const std::vector<int>& pivwork);
+    static X& solve_LU_fast(const Y& M, bool transpose, const std::vector<int>& pivwork, X& XB)
+
+### Tridiagonal solving
+    static X& solve_tridiagonal_fast(VECTORN& dl, VECTORN& d, VECTORN& du, X& XB)
+
+### Triangular solving
+    static X& solve_tri_fast(const Y& A, bool utri, bool transpose_A, X& XB)
+
+### Symmetric positive-definite factorization and systems
+    static bool factor_chol(X& A)
+    static X& solve_chol_fast(const Y& M, X& XB)
+    bool is_SPSD(X& m, REAL tol)
+    bool is_SPD(X& m, REAL tol)
+    static X& solve_SPD_fast(Y& A, X& XB)
+    static X& inverse_chol(X& A)
+    static X& inverse_SPD(X& A)
+
+### LDL^T factorization, inversion, and solving
+    static void factor_LDL(MATRIXN& M, std::vector<int>& IPIV);
+    static X& solve_LDL_fast(const MATRIXN& M, const std::vector<int>& pivwork, X& XB)
+    X& solve_symmetric_fast(MATRIXN& A, X& XB)
+    X& inverse_symmetric(X& A)
 
 ### Eigenvalue and eigenvector computation
+    void eig_symm(X& A, Y& evals)
+    void eig_symm_plus(X& A_evecs, Y& evals)
 
 ### QR factorization and solving
+    void factor_QR(MATRIXN& AR, MATRIXN& Q);
+    void factor_QR(MATRIXN& AR, MATRIXN& Q, std::vector<int>& PI);
 
 ### SVD, least squares, and pseudo-inversion
+    MATRIXN& pseudo_invert(MATRIXN& A, void (*svd)(MATRIXN&, MATRIXN&, VECTORN&, MATRIXN&), REAL tol=(REAL) -1.0);
+    void svd(X& A, MATRIXN& U, VECTORN& S, MATRIXN& V)
+    void svd1(X& A, MATRIXN& U, VECTORN& S, MATRIXN& V)
+    void svd2(X& A, MATRIXN& U, VECTORN& S, MATRIXN& V)
+    X& solve_LS_fast(const Y& U, const Vec& S, const Z& V, X& XB, REAL tol = (REAL) -1.0)
+    X& solve_LS_fast(Y& A, X& XB, SVD svd_algo, REAL tol)
+    X& solve_LS_fast1(Y& A, X& XB, REAL tol = (REAL) -1.0)
+    X& solve_LS_fast2(Y& A, X& XB, REAL tol = (REAL) -1.0)
 
 ### Computing matrix rank and condition number
+    unsigned calc_rank(X& A, REAL tol = (REAL) -1.0)
+    REAL cond(X& A)
 
 ### Nullspace computation
+    MATRIXN& nullspace(Y& A, MATRIXN& nullspace, REAL tol = -1.0)
