@@ -1,6 +1,9 @@
 ## Data types
 
 ## Origin and Vector types
+What's the difference?
+
+### Include files
     #include <Ravelin/Origin2d.h>
     #include <Ravelin/Origin2f.h>
     #include <Ravelin/Origin3d.h>
@@ -11,8 +14,23 @@
     #include <Ravelin/Vector3f.h>
 
 ## Orientations
+Ravelin supports the following types of representations for orientation:
+* 2D: rotation angle, 2x2 orientation matrix
+* 3D: axis-angle, 3x3 orientation matrix, unit quaternion
+Each type within a class (2D/3D) can be converted to any other type via simple assignment, for example: `Matrix3d R = AAngled(0,1,0,M_PI_2)`
+
 
 ### Include files
+    #include <Ravelin/AAngled.h>
+    #include <Ravelin/AAnglef.h>
+    #include <Ravelin/Quatd.h>
+    #include <Ravelin/Quatf.h>
+    #include <Ravelin/Rot2d.h>
+    #include <Ravelin/Rot2f.h>
+    #include <Ravelin/Matrix2d.h>
+    #include <Ravelin/Matrix2f.h>
+    #include <Ravelin/Matrix3d.h>
+    #include <Ravelin/Matrix3f.h>
 
 ## Poses and transforms
 
@@ -64,13 +82,13 @@ updating relative poses
     #include <Ravelin/Matrix3f.h>
 
 ## Dynamically sized matrices and vectors
+
+
+### Include files
     #include <Ravelin/VectorNd.h>
     #include <Ravelin/VectorNf.h>
     #include <Ravelin/MatrixNd.h>
     #include <Ravelin/MatrixNf.h>
-
-
-### Include files
 
 
 
@@ -79,6 +97,8 @@ updating relative poses
 ### Iterators
 
 ### Copying rows, columns, and blocks
+
+### Copying non-contiguous blocks
 
 ### Matrix/vector and matrix/matrix multiplication
 
@@ -108,18 +128,11 @@ updating relative poses
 
 ## Exceptions
 
-### DataMismatchException
-
-### MissizeException
-
-### InvalidIndexException
-
-### FrameException
-
-### InvalidTransformException
-
-### SingularException
-
-### NonsquareMatrixException
-
-### NumericalException
+* DataMismatchException
+* MissizeException
+* InvalidIndexException
+* FrameException
+* InvalidTransformException
+* SingularException
+* NonsquareMatrixException
+* NumericalException
