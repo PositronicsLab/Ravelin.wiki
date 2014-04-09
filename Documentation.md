@@ -1,3 +1,5 @@
+## Data types
+
 ## Poses and transforms
 
 ### Include files
@@ -20,6 +22,20 @@ updating relative poses
 ## Spatial quantities and spatial arithmetic
 
 ### Include files
+
+### Include files
+    #include <Ravelin/SAcceld.h>
+    #include <Ravelin/SAccelf.h>
+    #include <Ravelin/SVelocityd.h>
+    #include <Ravelin/SVelocityf.h>
+    #include <Ravelin/SForced.h>
+    #include <Ravelin/SForcef.h>
+    #include <Ravelin/SMomentumd.h>
+    #include <Ravelin/SMomentumf.h>
+    #include <Ravelin/SpatialRBInertiad.h>
+    #include <Ravelin/SpatialRBInertiaf.h>
+    #include <Ravelin/SpatialABInertiad.h>
+    #include <Ravelin/SpatialABInertiaf.h>
 
 ### Spatial velocities and accelerations
 
