@@ -1,22 +1,18 @@
 
-### Include files
-    #include <Ravelin/VectorNd.h>
-    #include <Ravelin/VectorNf.h>
-    #include <Ravelin/MatrixNd.h>
-    #include <Ravelin/MatrixNf.h>
+### Tridiagonal solving
 
+### Symmetric positive-definite factorization and systems
 
+### LDL^T factorization, inversion, and solving
 
-### Resizing matrices and vectors
+### LU factorization, inversion, and solving
 
-### Iterators
+### Eigenvalue and eigenvector computation
 
-### Copying rows, columns, and blocks
+### QR factorization and solving
 
-### Copying non-contiguous blocks
+### SVD, least squares, and pseudo-inversion
 
-### Matrix/vector and matrix/matrix multiplication
+### Computing matrix rank and condition number
 
-### Shared matrices and vectors
-
-### Matrix transposition
+### Nullspace computation
