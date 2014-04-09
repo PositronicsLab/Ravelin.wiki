@@ -1,9 +1,20 @@
 Some functions are static, some use work
 How to make sure that real-time performance is ensured
 
+### Include files
+    #include <Ravelin/LinAlgd.h>
+    #include <Ravelin/LinAlgf.h>
+
 ### General matrices
-    X& invert(X& A)
-    Y& solve_fast(X& A, Y& XB)
+    template <typename X> X& LinAlgx::invert(X& A);
+    template <typename X, typename Y> Y& LinAlgx::solve_fast(X& A, Y& XB);
+
+Example:
+    MatrixNd A(5,5);
+    MatrixNd B(5,3);
+    ...
+    LinAlgd _LA;
+    _LA.solve_fast(A, B);
 
 ### LU factorization, inversion, and solving
     static bool factor_LU(X& A, std::vector<int>& pivwork)
