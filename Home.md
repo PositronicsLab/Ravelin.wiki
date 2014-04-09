@@ -1,4 +1,7 @@
 ![A Ravelin](http://www.kuk-wehrmacht.de/gefechte/img/landau2.jpg)
+[Installation instructions](Installation instructions)
+[Examples](Examples)
+[Documentatino](Documentation)
 
 # What is Ravelin?
 I developed Ravelin to provide the usability of Eigen's C++ matrix, vector, and linear algebra library without the drawbacks, which include slow compile times, incompatibility with STL/Boost algorithms, and difficulty of writing code that does not allocate memory in real-time. Though the problems above can be mitigated, there is one aspect of Eigen I cannot tolerate: the code is too new. Libraries for linear algebra require years to sort out the bugs (LAPACK was developed in the 70's and has remained fairly stable since then, and bugs still emerge).    
