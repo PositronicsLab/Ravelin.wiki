@@ -6,16 +6,29 @@ How to make sure that real-time performance is ensured
     #include <Ravelin/LinAlgf.h>
 
 ### General matrices
+
+Inverts a square matrix:
+
     template <typename X> X& LinAlgx::invert(X& A);
+
+Solves a system of linear equations AX=B for X:
+
     template <typename X, typename Y> Y& LinAlgx::solve_fast(X& A, Y& XB);
 
-Example:
+Inversion example:
+
+    MatrixNd A(5,5);
+    ...
+    LinAlgd _LA;
+    _LA.invert(A);  // inverse of A will be returned in A
+
+Solution example:
 
     MatrixNd A(5,5);
     MatrixNd B(5,3);
     ...
     LinAlgd _LA;
-    _LA.solve_fast(A, B);
+    _LA.solve_fast(A, B);  // solution will be in B
 
 ### LU factorization, inversion, and solving
     static bool factor_LU(X& A, std::vector<int>& pivwork)
