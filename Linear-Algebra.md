@@ -35,6 +35,16 @@ Solution example:
     static X& inverse_LU(X& M, const std::vector<int>& pivwork);
     static X& solve_LU_fast(const Y& M, bool transpose, const std::vector<int>& pivwork, X& XB)
 
+Solution example:
+
+    std::vector<int> pivwork;
+    MatrixNd A(5,5);
+    MatrixNd B(5,3);
+    ...
+    LinAlgd _LA;
+    _LA.factor_LU(A, pivwork);
+    _LA.solve_LU_fast(A, true, pivwork, B);  // solution will be in B
+
 ### Tridiagonal solving
     static X& solve_tridiagonal_fast(VECTORN& dl, VECTORN& d, VECTORN& du, X& XB)
 
