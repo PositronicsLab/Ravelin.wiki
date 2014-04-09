@@ -10,6 +10,7 @@ How to make sure that real-time performance is ensured
     template <typename X, typename Y> Y& LinAlgx::solve_fast(X& A, Y& XB);
 
 Example:
+
     MatrixNd A(5,5);
     MatrixNd B(5,3);
     ...
