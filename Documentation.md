@@ -1,5 +1,19 @@
 ## Data types
 
+## Origin and Vector types
+    #include <Ravelin/Origin2d.h>
+    #include <Ravelin/Origin2f.h>
+    #include <Ravelin/Origin3d.h>
+    #include <Ravelin/Origin3f.h>
+    #include <Ravelin/Vector2d.h>
+    #include <Ravelin/Vector2f.h>
+    #include <Ravelin/Vector3d.h>
+    #include <Ravelin/Vector3f.h>
+
+## Orientations
+
+### Include files
+
 ## Poses and transforms
 
 ### Include files
@@ -22,8 +36,6 @@ updating relative poses
 ## Spatial quantities and spatial arithmetic
 
 ### Include files
-
-### Include files
     #include <Ravelin/SAcceld.h>
     #include <Ravelin/SAccelf.h>
     #include <Ravelin/SVelocityd.h>
@@ -43,9 +55,24 @@ updating relative poses
 
 ### Spatial rigid body inertias and articulated body inertias
 
-## Dynamically sized matrices and vectors
+## Fixed sized matrices
 
 ### Include files
+    #include <Ravelin/Matrix2d.h>
+    #include <Ravelin/Matrix2f.h>
+    #include <Ravelin/Matrix3d.h>
+    #include <Ravelin/Matrix3f.h>
+
+## Dynamically sized matrices and vectors
+    #include <Ravelin/VectorNd.h>
+    #include <Ravelin/VectorNf.h>
+    #include <Ravelin/MatrixNd.h>
+    #include <Ravelin/MatrixNf.h>
+
+
+### Include files
+
+
 
 ### Resizing matrices and vectors
 
@@ -78,3 +105,21 @@ updating relative poses
 ### Computing matrix rank and condition number
 
 ### Nullspace computation
+
+## Exceptions
+
+### DataMismatchException
+
+### MissizeException
+
+### InvalidIndexException
+
+### FrameException
+
+### InvalidTransformException
+
+### SingularException
+
+### NonsquareMatrixException
+
+### NumericalException
