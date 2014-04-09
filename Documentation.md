@@ -1,6 +1,7 @@
 ## Poses and transforms
 
 ### Include files
+> #include <Ravelin/Pose2d.h>
 
 ### Pose2 and Pose3
 
