@@ -39,17 +39,34 @@ Solution example:
 
     std::vector<int> pivwork;
     MatrixNd A(5,5);
-    MatrixNd B(5,3);
+    MatrixNd XB(5,3);
     ...
     LinAlgd _LA;
     _LA.factor_LU(A, pivwork);
-    _LA.solve_LU_fast(A, true, pivwork, B);  // solution will be in B
+    _LA.solve_LU_fast(A, true, pivwork, XB);  // solve transpose(A)*X=B
 
 ### Tridiagonal solving
+
+    Solves a tridiagonal matrix 
     static X& solve_tridiagonal_fast(VECTORN& dl, VECTORN& d, VECTORN& du, X& XB)
 
-### Triangular solving
-    static X& solve_tri_fast(const Y& A, bool utri, bool transpose_A, X& XB)
+
+
+### Triangular matrix solving
+
+Systems of linear equations with either upper or lower triangular matrices are solved with the following method:
+
+    static template <typename X, Y> X& solve_tri_fast(const Y& A, bool utri, bool transpose_A, X& XB)
+
+Note that the matrix storage is not compact (approximately half of the space is wasted).
+
+Example:
+
+    MatrixNd U(5,5);
+    VectorNd xb(5);
+    ...
+    LinAlgd::solve_tri_fast(U, true, false, xb); // solves Ux = b with an upper triangular matrix 
+    
 
 ### Symmetric positive-definite factorization and systems
     static bool factor_chol(X& A)
