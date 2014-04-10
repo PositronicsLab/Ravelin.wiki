@@ -102,6 +102,9 @@ The following functions combine the LDL^T factorization and inverse/solve into a
     template <typename X> X& LinAlgx::inverse_symmetric(X& A)
 
 ### Eigenvalue and eigenvector computation
+
+These functions compute a eigenvector decomposition of a matrix. By default, the matrix produces the eigenvalues. If the `eig_symm_plus(.)` function is used, the eigenvectors are computed as well.
+
     template <typename X, Y> void eig_symm(X& A, Y& evals)
     template <typename X, Y> void eig_symm_plus(X& A_evecs, Y& evals)
 
