@@ -97,6 +97,7 @@ LDL^T factorization can be applied to general symmetric matrices.
     template <typename X> static X& LinAlgx::solve_LDL_fast(const MatrixNx& M, const std::vector<int>& pivwork, X& XB)
 
 The following functions combine the LDL^T factorization and inverse/solve into a single operation:
+
     template <typename X> X& LinAlgx::solve_symmetric_fast(MatrixNx& A, X& XB)
     template <typename X> X& LinAlgx::inverse_symmetric(X& A)
 
