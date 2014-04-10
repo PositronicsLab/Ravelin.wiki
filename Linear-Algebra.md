@@ -102,8 +102,11 @@ Example:
     X& solve_LS_fast2(Y& A, X& XB, REAL tol = (REAL) -1.0)
 
 ### Computing matrix rank and condition number
-    unsigned calc_rank(X& A, REAL tol = (REAL) -1.0)
-    REAL cond(X& A)
+
+Computing the rank or condition number of a matrix requires a singular value decomposition, an O(n^3) operation. 
+
+    template <typename X> unsigned LinAlgx::calc_rank(X& A, REAL tol = (REAL) -1.0);
+    template <typename X> REAL LinAlgx::cond(X& A);
 
 ### Nullspace computation
     MATRIXN& nullspace(Y& A, MATRIXN& nullspace, REAL tol = -1.0)
