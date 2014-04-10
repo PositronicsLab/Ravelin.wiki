@@ -47,7 +47,8 @@ Solution example:
 
 ### Tridiagonal solving
 
-    Solves a tridiagonal matrix 
+Solves a tridiagonal matrix 
+
     static X& solve_tridiagonal_fast(VECTORN& dl, VECTORN& d, VECTORN& du, X& XB)
 
 
