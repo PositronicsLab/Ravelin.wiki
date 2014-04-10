@@ -1,7 +1,7 @@
 Some of the functions below are static; some require a **LinAlg** object because work storage is used. To ensure real-time performance, you should call the relevant linear algebraic functions (for example, `solve_LS_fast(.)`)
 using dummy inputs allocated to the largest anticipated side on your object.
 
-_MatrixNx refers to either MatrixNd or MatrixNf; VectorNx refers to either VectorNd or VectorNf; LinAlgx refers to either LinAlgd or LinAlgf._
+_On the remainder of this page, MatrixNx refers to either MatrixNd or MatrixNf; VectorNx refers to either VectorNd or VectorNf; LinAlgx refers to either LinAlgd or LinAlgf._
 
 ### Include files
     #include <Ravelin/LinAlgd.h>
