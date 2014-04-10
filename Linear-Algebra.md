@@ -112,14 +112,25 @@ These functions compute a eigenvector decomposition of a matrix. By default, the
     void LinAlgx::factor_QR(MatrixNx& AR, MatrixNx& Q, std::vector<int>& PI);
 
 ### SVD, least squares, and pseudo-inversion
-    MatrixNx& LinAlgx::pseudo_invert(MatrixNx& A, void (*svd)(MatrixNx&, MatrixNx&, VectorNx&, MatrixNx&), REAL tol=(REAL) -1.0);
-    template <typename X> void LinAlgx::svd(X& A, MatrixNx& U, VectorNx& S, MatrixNx& V)
+
+Two algorithms permit a very robust solution to the singular value decomposition (SVD) and solving least-squares problems using the SVD.
+
     template <typename X> void LinAlgx::svd1(X& A, MatrixNx& U, VectorNx& S, MatrixNx& V)
     template <typename X> void LinAlgx::svd2(X& A, MatrixNx& U, VectorNx& S, MatrixNx& V)
-    template <typename X, Y, Z, Vec> X& LinAlgx::solve_LS_fast(const Y& U, const Vec& S, const Z& V, X& XB, REAL tol = (REAL) -1.0)
-    template <typename X, Y> X& LinAlgx::solve_LS_fast(Y& A, X& XB, SVD svd_algo, REAL tol)
     template <typename X, Y> X& LinAlgx::solve_LS_fast1(Y& A, X& XB, REAL tol = (REAL) -1.0)
     template <typename X, Y> X& LinAlgx::solve_LS_fast2(Y& A, X& XB, REAL tol = (REAL) -1.0)
+
+Desired algorithms can be passed into the `pseudo_invert(.)` function, which produces a SVD-based pseudo-inverse, and the least-squares solver.
+
+    MatrixNx& LinAlgx::pseudo_invert(MatrixNx& A, void (*svd)(MatrixNx&, MatrixNx&, VectorNx&, MatrixNx&), REAL tol=(REAL) -1.0);
+    template <typename X, Y> X& LinAlgx::solve_LS_fast(Y& A, X& XB, SVD svd_algo, REAL tol)
+
+A generic SVD and least-squares function is available, which attempts to use the first SVD algorithm and falls back to the second in case the first fails. 
+
+    template <typename X> void LinAlgx::svd(X& A, MatrixNx& U, VectorNx& S, MatrixNx& V)
+    template <typename X, Y, Z, Vec> X& LinAlgx::solve_LS_fast(const Y& U, const Vec& S, const Z& V, X& XB, REAL tol = (REAL) -1.0)
+
+
 
 ### Computing matrix rank and condition number
 
@@ -129,4 +140,7 @@ Computing the rank or condition number of a matrix requires a singular value dec
     template <typename X> REAL LinAlgx::cond(X& A);
 
 ### Nullspace computation
-    MATRIXN& nullspace(Y& A, MATRIXN& nullspace, REAL tol = -1.0)
+
+Nullspace computation is performed using the singular value decomposition (an O(n^3) operation). A tolerance can be used to determine whether a singular value is effectively zero; if the tolerance is negative, a commonly used tolerance will be employed.
+
+    template <typename Y> MatrixNx& LinAlgx::nullspace(Y& A, MatrixNx& nullspace, REAL tol = -1.0)
