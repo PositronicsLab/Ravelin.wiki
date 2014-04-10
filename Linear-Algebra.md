@@ -1,6 +1,7 @@
-Some functions are static, some use work
-How to make sure that real-time performance is ensured
-If matrix input is not const, matrix is destroyed
+Some of the functions below are static; some require a **LinAlg** object because work storage is used. To ensure real-time performance, you should call the relevant linear algebraic functions (for example, `solve_LS_fast(.)`)
+using dummy inputs allocated to the largest anticipated side on your object.
+
+_MatrixNx refers to either MatrixNd or MatrixNf; VectorNx refers to either VectorNd or VectorNf; LinAlgx refers to either LinAlgd or LinAlgf._
 
 ### Include files
     #include <Ravelin/LinAlgd.h>
@@ -52,9 +53,7 @@ Solution example:
 
 Solves a tridiagonal matrix 
 
-    static X& solve_tridiagonal_fast(VECTORN& dl, VECTORN& d, VECTORN& du, X& XB)
-
-
+    template <typename X> static X& LinAlgx::solve_tridiagonal_fast(VectorNx& dl, VectorNx& d, VectorNx& du, X& XB);
 
 ### Triangular matrix solving
 
@@ -105,22 +104,22 @@ The following functions combine the LDL^T factorization and inverse/solve into a
 
 These functions compute a eigenvector decomposition of a matrix. By default, the matrix produces the eigenvalues. If the `eig_symm_plus(.)` function is used, the eigenvectors are computed as well.
 
-    template <typename X, Y> void eig_symm(X& A, Y& evals)
-    template <typename X, Y> void eig_symm_plus(X& A_evecs, Y& evals)
+    template <typename X, Y> void LinAlgx::eig_symm(X& A, Y& evals)
+    template <typename X, Y> void LinAlgx::eig_symm_plus(X& A_evecs, Y& evals)
 
 ### QR factorization and solving
-    void factor_QR(MATRIXN& AR, MATRIXN& Q);
-    void factor_QR(MATRIXN& AR, MATRIXN& Q, std::vector<int>& PI);
+    void LinAlgx::factor_QR(MatrixNx& AR, MatrixNx& Q);
+    void LinAlgx::factor_QR(MatrixNx& AR, MatrixNx& Q, std::vector<int>& PI);
 
 ### SVD, least squares, and pseudo-inversion
-    MATRIXN& pseudo_invert(MATRIXN& A, void (*svd)(MATRIXN&, MATRIXN&, VECTORN&, MATRIXN&), REAL tol=(REAL) -1.0);
-    void svd(X& A, MATRIXN& U, VECTORN& S, MATRIXN& V)
-    void svd1(X& A, MATRIXN& U, VECTORN& S, MATRIXN& V)
-    void svd2(X& A, MATRIXN& U, VECTORN& S, MATRIXN& V)
-    X& solve_LS_fast(const Y& U, const Vec& S, const Z& V, X& XB, REAL tol = (REAL) -1.0)
-    X& solve_LS_fast(Y& A, X& XB, SVD svd_algo, REAL tol)
-    X& solve_LS_fast1(Y& A, X& XB, REAL tol = (REAL) -1.0)
-    X& solve_LS_fast2(Y& A, X& XB, REAL tol = (REAL) -1.0)
+    MatrixNx& LinAlgx::pseudo_invert(MatrixNx& A, void (*svd)(MatrixNx&, MatrixNx&, VectorNx&, MatrixNx&), REAL tol=(REAL) -1.0);
+    template <typename X> void LinAlgx::svd(X& A, MatrixNx& U, VectorNx& S, MatrixNx& V)
+    template <typename X> void LinAlgx::svd1(X& A, MatrixNx& U, VectorNx& S, MatrixNx& V)
+    template <typename X> void LinAlgx::svd2(X& A, MatrixNx& U, VectorNx& S, MatrixNx& V)
+    template <typename X, Y, Z, Vec> X& LinAlgx::solve_LS_fast(const Y& U, const Vec& S, const Z& V, X& XB, REAL tol = (REAL) -1.0)
+    template <typename X, Y> X& LinAlgx::solve_LS_fast(Y& A, X& XB, SVD svd_algo, REAL tol)
+    template <typename X, Y> X& LinAlgx::solve_LS_fast1(Y& A, X& XB, REAL tol = (REAL) -1.0)
+    template <typename X, Y> X& LinAlgx::solve_LS_fast2(Y& A, X& XB, REAL tol = (REAL) -1.0)
 
 ### Computing matrix rank and condition number
 
