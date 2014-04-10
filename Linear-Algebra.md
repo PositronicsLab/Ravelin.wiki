@@ -35,6 +35,8 @@ Solution example:
     static X& inverse_LU(X& M, const std::vector<int>& pivwork);
     static X& solve_LU_fast(const Y& M, bool transpose, const std::vector<int>& pivwork, X& XB)
 
+It is recommended that you use the `solve_LU_fast(.)` function, if possible, instead of `inverse_LU(.)`: the former is faster and more stable numerically.
+
 Solution example:
 
     std::vector<int> pivwork;
@@ -70,13 +72,22 @@ Example:
     
 
 ### Symmetric positive-definite factorization and systems
-    static bool factor_chol(X& A)
-    static X& solve_chol_fast(const Y& M, X& XB)
-    bool is_SPSD(X& m, REAL tol)
-    bool is_SPD(X& m, REAL tol)
-    static X& solve_SPD_fast(Y& A, X& XB)
-    static X& inverse_chol(X& A)
-    static X& inverse_SPD(X& A)
+
+Cholesky factorization can be applied to symmetric, positive definite matrices; the `factor_chol(.)` function is also an effective method (O(n^3) but fast) for determining whether a matrix is "safely" positive definite (for purposes of numerical robustness). 
+
+    template <typename X> static bool LinAlgx::factor_chol(X& A)
+    template <typename X, Y> static X& LinAlgx::solve_chol_fast(const Y& M, X& XB)
+    template <typename X> static X& LinAlgx::inverse_chol(X& A)
+
+The following functions check whether a matrix is symmetric, positive-semi-definite (PSD) or symmetric, positive-definite (PD).
+
+    template <typename X> bool LinAlgx::is_SPSD(X& m, REAL tol)
+    template <typename X> bool LinAlgx::is_SPD(X& m, REAL tol)
+
+The following functions combine the Cholesky factorization and inverse/solve into a single operation:
+
+    template <typename X, Y> static X& LinAlgx::solve_SPD_fast(Y& A, X& XB)
+    template <typename X> static X& LinAlgx::inverse_SPD(X& A)
 
 ### LDL^T factorization, inversion, and solving
     static void factor_LDL(MATRIXN& M, std::vector<int>& IPIV);
