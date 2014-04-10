@@ -7,6 +7,7 @@
 
 
 ### Resizing matrices and vectors
+Matrices can be resized using `resize(rows,columns)` and vectors can be resized using `resize(length)`. If the size requires less memory than the current allocation, **memory is not reallocated.** This memory can be reclaimed using the `compress(.)` function.
 
 ### Iterators
 
