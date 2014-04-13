@@ -30,6 +30,15 @@ A matrix or vector is analogous to a _block_ or _segment_, respectively, in Eige
 ### Copying rows, columns, and blocks
 
 ### Copying non-contiguous blocks
+The `select(.)` matrix and vector functions allows one to copy or set rows, columns, or blocks of non-contiguous entries in a matrix. For example:
+
+    std::list<unsigned> rows;
+    MatrixNd source(5, 5), dest(3, 5);
+    ... // initialize values of source here
+    rows.push_back(0);
+    rows.push_back(2);
+    rows.push_back(4);
+    source.select_rows(source.begin(), source.end(), dest);  // copy rows 0, 2, and 4
 
 ### Matrix/vector and matrix/matrix multiplication
 
