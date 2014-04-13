@@ -89,3 +89,19 @@ Multiplying a matrix or vector by a scalar can also be conducted using the *= an
     A *= 0.5;
 
 ### Matrix transposition
+
+Square matrices can be transposed in place:
+
+    MatrixNd A(5, 5);
+    ...   // values are initialized here
+    A.transpose();
+
+**The same operation works for non-square matrices but requires allocating memory.**
+
+The semantics of memory allocation are clearer using the static transposition function:
+
+    MatrixNd A(5, 6), AT;
+    ...  // values are initialized here
+    MatrixNd::transpose(A, AT);  // memory will be allocated for AT
+
+In the example above, if AT had been allocated sufficient memory before the transposition operation, no new memory would be allocated (and real-time performance could be preserved).
