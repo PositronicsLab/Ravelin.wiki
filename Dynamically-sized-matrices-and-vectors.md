@@ -28,6 +28,21 @@ A matrix or vector is analogous to a _block_ or _segment_, respectively, in Eige
     X.block(0, 3, 0, 10) += Yblock;                     // add block of Y to X
 
 ### Copying rows, columns, and blocks
+Rows, columns, and blocks can be copied using two mechanisms. As described above, one can use a shared matrix or vector. For instance, the following example demonstrates how one can copy a row of one matrix to a row of another:
+
+    MatrixNd X(5, 5), Y(4, 5);
+    ... // matrix values initialized here
+    SharedConstVectorNd row3 = X.row(3);
+    SharedVectorNd row0 = Y.row(0);
+    row3 = row0; 
+
+The last three lines above can be reduced to a single line (`X.row(3) = Y.row(0);`). Another option, which is slower (two copy operations are performed), but is still sometimes preferable is to use an intermediate vector or matrix and `get_row(.)`, `get_column(.)`, `get_sub_mat(.)`, and `set_sub_mat(.)` functions. The example above can be written as:
+
+    MatrixNd X(5, 5), Y(4, 5);
+    VectorNd work;
+    ... // matrix values initialized here
+    X.get_row(3, work);  // note: work is automatically resized by get_row(.)
+    Y.set_row(0, work);     
 
 ### Copying non-contiguous blocks
 The `select(.)` matrix and vector functions allows one to copy or set rows, columns, or blocks of non-contiguous entries in a matrix. For example:
