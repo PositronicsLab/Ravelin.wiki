@@ -1,5 +1,7 @@
 Dynamically sized matrices and vectors have their storage allocated at run-time. 
 
+### Constructing matrices and vectors
+
 ### Include files
     #include <Ravelin/VectorNd.h>
     #include <Ravelin/VectorNf.h>
@@ -56,5 +58,11 @@ The `select(.)` matrix and vector functions allows one to copy or set rows, colu
     source.select_rows(source.begin(), source.end(), dest);  // copy rows 0, 2, and 4
 
 ### Matrix/vector and matrix/matrix multiplication
+Matrix/vector and matrix/matrix multiplication is conducted in such a way that the user should be aware if memory is to be allocated. The following example illustrates both matrix/vector and matrix/matrix multiplication:
+
+    MatrixNd A(5, 3), X(3, 4), resultAX;
+    VectorNd x(3), resultAx;
+    A.mult(X, resultAX);
+    A.mult(x, resultAx);
 
 ### Matrix transposition
