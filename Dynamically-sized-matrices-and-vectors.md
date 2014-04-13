@@ -1,6 +1,10 @@
 Dynamically sized matrices and vectors have their storage allocated at run-time. 
 
 ### Constructing matrices and vectors
+Matrices and vectors are allocated as the following example shows:
+
+    MatrixNd X(5, 6); // construct a 5 row x 6 column matrix
+    VectorNd y(5);    // construct a 5-dimensional vector
 
 ### Include files
     #include <Ravelin/VectorNd.h>
