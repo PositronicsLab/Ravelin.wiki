@@ -9,7 +9,7 @@ Dynamically sized matrices and vectors have their storage allocated at run-time.
     #include <Ravelin/MatrixNf.h>
 
 ### Resizing matrices and vectors
-Matrices can be resized using `resize(rows,columns)` and vectors can be resized using `resize(length)`. If the size requires less memory than the current allocation, **memory is not reallocated.** This memory can be reclaimed using the `compress(.)` function.
+Matrices can be resized using `resize(rows,columns)` and vectors can be resized using `resize(length)`. If the size requires less memory than the current allocation, **memory is not reallocated.** This (now unused) memory can be reclaimed using the `compress(.)` function.
 
 ### Accessing elements
 Elements can be accessed in a matrix using the (.) operator and in a vector using the [.] operator. For example:
