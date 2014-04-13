@@ -11,8 +11,18 @@ Dynamically sized matrices and vectors have their storage allocated at run-time.
 ### Resizing matrices and vectors
 Matrices can be resized using `resize(rows,columns)` and vectors can be resized using `resize(length)`. If the size requires less memory than the current allocation, **memory is not reallocated.** This memory can be reclaimed using the `compress(.)` function.
 
+### Accessing elements
+Elements can be accessed in a matrix using the (.) operator and in a vector using the [.] operator. For example:
+
+    MatrixNd X(5, 5);
+    VectorNd y(5);
+    X(3, 3) = 1.0;
+    y[2] = 4.5;
+
+_If many elements are to be accessed, it is far more efficient to use iterators, described below._
+
 ### Iterators
-Iterators permit the elements of matrices and vectors to be iterated over in an efficient manner toward use with STL algorithms. For example, one can compute the maximum element of a double-precision matrix:
+Iterators permit the elements of matrices and vectors to be iterated over in an efficient, random-access manner toward use with STL algorithms. For example, one can compute the maximum element of a double-precision matrix:
 
     MatrixNd X(5, 6);
     ... // entries are determined here
@@ -57,12 +67,25 @@ The `select(.)` matrix and vector functions allows one to copy or set rows, colu
     rows.push_back(4);
     source.select_rows(source.begin(), source.end(), dest);  // copy rows 0, 2, and 4
 
-### Matrix/vector and matrix/matrix multiplication
+### Matrix/vector and matrix/matrix arithmetic
 Matrix/vector and matrix/matrix multiplication is conducted in such a way that the user should be aware if memory is to be allocated. The following example illustrates both matrix/vector and matrix/matrix multiplication:
 
     MatrixNd A(5, 3), X(3, 4), resultAX;
     VectorNd x(3), resultAx;
+    ...   // values are initialized here
     A.mult(X, resultAX);
     A.mult(x, resultAx);
+
+Matrix and vector addition and subtraction can be performed in place using the += and -= operators:
+
+    MatrixNd A(5, 5), B(5, 5);
+    ...   // values are initialized here
+    A += B;
+
+Multiplying a matrix or vector by a scalar can also be conducted using the *= and /= operators:
+
+    MatrixNd A(5, 5);
+    ...   // values are initialized here
+    A *= 0.5;
 
 ### Matrix transposition
