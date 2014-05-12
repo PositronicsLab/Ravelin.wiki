@@ -7,5 +7,5 @@ Matrix and vector support is not provided for integers, longs, etc. Additionally
 Such statements can be effected through use of iterators, however, as the following shows:
 
     Origin3d x;
-    Origin3d y(1.0f, 2.0f, 3.0f);  
+    Origin3f y(1.0f, 2.0f, 3.0f);  
     std::copy(y.column_iterator_begin(), y.column_iterator_end(), x.column_iterator_begin());
