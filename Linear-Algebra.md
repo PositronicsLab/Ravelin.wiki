@@ -29,13 +29,13 @@ Solution example:
     MatrixNd A(5,5);
     MatrixNd B(5,3);
     ...
-    LinAlgd _LA;
+    LinAlgx _LA;
     _LA.solve_fast(A, B);  // solution will be in B
 
 ### LU factorization, inversion, and solving
-    static bool factor_LU(X& A, std::vector<int>& pivwork)
-    static X& inverse_LU(X& M, const std::vector<int>& pivwork);
-    static X& solve_LU_fast(const Y& M, bool transpose, const std::vector<int>& pivwork, X& XB)
+    static bool LinAlgx::factor_LU(X& A, std::vector<int>& pivwork)
+    static X& LinAlgx::inverse_LU(X& M, const std::vector<int>& pivwork);
+    static X& LinAlgx::solve_LU_fast(const Y& M, bool transpose, const std::vector<int>& pivwork, X& XB)
 
 It is recommended that you use the `solve_LU_fast(.)` function, if possible, instead of `inverse_LU(.)`: the former is faster and more stable numerically.
 
@@ -48,7 +48,8 @@ Solution example:
     LinAlgd _LA;
     _LA.factor_LU(A, pivwork);
     _LA.solve_LU_fast(A, true, pivwork, XB);  // solve transpose(A)*X=B
-
+    ...
+    _LA.inverse_LU(A, pivwork);  // inverse of A will be returned in A
 ### Tridiagonal solving
 
 Solves a tridiagonal matrix 
@@ -59,7 +60,7 @@ Solves a tridiagonal matrix
 
 Systems of linear equations with either upper or lower triangular matrices are solved with the following method:
 
-    static template <typename X, Y> X& solve_tri_fast(const Y& A, bool utri, bool transpose_A, X& XB)
+    static template <typename X, Y> X& LinAlgx::solve_tri_fast(const Y& A, bool utri, bool transpose_A, X& XB)
 
 Note that the matrix storage is not compact (approximately half of the space is wasted).
 
@@ -94,7 +95,8 @@ The following functions combine the Cholesky factorization and inverse/solve int
 LDL^T factorization can be applied to general symmetric matrices. 
 
     static void LinAlgx::factor_LDL(MatrixNx& M, std::vector<int>& IPIV);
-    template <typename X> static X& LinAlgx::solve_LDL_fast(const MatrixNx& M, const std::vector<int>& pivwork, X& XB)
+    template <typename X> 
+    static X& LinAlgx::solve_LDL_fast(const MatrixNx& M, const std::vector<int>& pivwork, X& XB)
 
 The following functions combine the LDL^T factorization and inverse/solve into a single operation:
 
