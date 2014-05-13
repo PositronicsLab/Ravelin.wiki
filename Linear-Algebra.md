@@ -84,7 +84,7 @@ Cholesky factorization can be applied to symmetric, positive definite matrices; 
     template <typename X, Y> static X& LinAlgx::solve_chol_fast(const Y& M, X& XB)
     template <typename X> static X& LinAlgx::inverse_chol(X& A)
 
-The following functions check whether a matrix is symmetric, positive-semi-definite (PSD) or symmetric, positive-definite (PD).
+The following functions check whether a matrix is symmetric, positive-semi-definite (PSD) or symmetric, positive-definite (PD). If the tolerance is negative, the tolerance will be set automatically.
 
     template <typename X> bool LinAlgx::is_SPSD(X& m, REAL tol)
     template <typename X> bool LinAlgx::is_SPD(X& m, REAL tol)
