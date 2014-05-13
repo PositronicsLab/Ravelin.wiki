@@ -43,4 +43,18 @@ If one wants to update the relative pose of pose A _while retaining the overall 
 
 Transform objects provide a fast transformation between two poses. These objects are particularly useful (yielding computational efficiency) if the source and/or target pose is the start of a chain of poses. Note that _the transform objects are not automatically updated to reflect changes in the composing poses_.
 
-`calc_relative_pose(.)`
+A transform can be obtained from the `calc_relative_pose(.)` method:
+
+    // initialize the poses
+    shared_ptr<Pose3d> source(new Pose3d);
+    shared_ptr<Pose3d> dest(new Pose3d);
+
+    // populate the pose data here
+    // ...
+
+    // create the transform
+    Transform3d destTsource = Pose3d::calc_relative_pose(source, dest);
+
+    // transform a point to see how it works
+    Vector3d pt_source(1, 1, 0, source);
+    Vector3d pt_dest = destTsource.transform_point(pt_source);
