@@ -80,6 +80,14 @@ Matrix/vector and matrix/matrix multiplication is conducted in such a way that t
     A.mult(X, resultAX);
     A.mult(x, resultAx);
 
+Multiplication using matrix transposes can be performed as illustrated below:
+
+    MatrixNd A(3, 5), B(5, 4), X(3,5), resultAX, resultBTXT;
+    VectorNd x(3), resultATx;
+    A.transpose_mult(x, resultATx);
+    B.transpose_mult_transpose(X, resultBTXT);
+    A.mult_transpose(A, X, resultAX);
+
 Matrix and vector addition and subtraction can be performed in place using the += and -= operators:
 
     MatrixNd A(5, 5), B(5, 5);
