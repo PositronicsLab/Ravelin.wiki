@@ -86,8 +86,8 @@ Cholesky factorization can be applied to symmetric, positive definite matrices; 
 
 The following functions check whether a matrix is symmetric, positive-semi-definite (PSD) or symmetric, positive-definite (PD). If the tolerance is negative, the tolerance will be set automatically.
 
-    template <typename X> bool LinAlgx::is_SPSD(X& m, REAL tol)
-    template <typename X> bool LinAlgx::is_SPD(X& m, REAL tol)
+    template <typename X> bool LinAlgx::is_SPSD(X& m, REAL tol = -1.0)
+    template <typename X> bool LinAlgx::is_SPD(X& m, REAL tol -1.0)
 
 The following functions combine the Cholesky factorization and inverse/solve into a single operation:
 
@@ -120,14 +120,14 @@ These functions compute a eigenvector decomposition of a matrix. By default, the
 
 ### SVD, least squares, and pseudo-inversion
 
-Two algorithms permit a very robust solution to the singular value decomposition (SVD) and solving least-squares problems using the SVD.
+Two algorithms permit a very robust solution to the singular value decomposition (SVD) and solving least-squares problems using the SVD. If tolerances are not provided for least-squares algorithms, the algorithms attempt to set the tolerance automatically.
 
     template <typename X> void LinAlgx::svd1(X& A, MatrixNx& U, VectorNx& S, MatrixNx& V)
     template <typename X> void LinAlgx::svd2(X& A, MatrixNx& U, VectorNx& S, MatrixNx& V)
     template <typename X, Y> X& LinAlgx::solve_LS_fast1(Y& A, X& XB, REAL tol = (REAL) -1.0)
     template <typename X, Y> X& LinAlgx::solve_LS_fast2(Y& A, X& XB, REAL tol = (REAL) -1.0)
 
-Desired algorithms can be passed into the `pseudo_invert(.)` function, which produces a SVD-based pseudo-inverse, and the least-squares solver.
+Desired algorithms can be passed into the `pseudo_invert(.)` function, which produces a SVD-based pseudo-inverse and the least-squares solver.
 
     MatrixNx& LinAlgx::pseudo_invert(MatrixNx& A, void (*svd)(MatrixNx&, MatrixNx&, VectorNx&, MatrixNx&), REAL tol=(REAL) -1.0);
     template <typename X, Y> X& LinAlgx::solve_LS_fast(Y& A, X& XB, SVD svd_algo, REAL tol)
@@ -141,13 +141,13 @@ A generic SVD and least-squares function is available, which attempts to use the
 
 ### Computing matrix rank and condition number
 
-Computing the rank or condition number of a matrix requires a singular value decomposition, an O(n^3) operation. 
+Computing the rank or condition number of a matrix requires a singular value decomposition, which is an O(n^3) operation. The tolerance is computed automatically by the algorithm if the tolerance is negative.
 
     template <typename X> unsigned LinAlgx::calc_rank(X& A, REAL tol = (REAL) -1.0);
     template <typename X> REAL LinAlgx::cond(X& A);
 
 ### Nullspace computation
 
-Nullspace computation is performed using the singular value decomposition (an O(n^3) operation). A tolerance can be used to determine whether a singular value is effectively zero; if the tolerance is negative, a commonly used tolerance will be employed.
+Nullspace computation is performed using the singular value decomposition (an O(n^3) operation). A tolerance can be used to determine whether a singular value is effectively zero; if the tolerance is negative, a tolerance will be computed.
 
     template <typename Y> MatrixNx& LinAlgx::nullspace(Y& A, MatrixNx& nullspace, REAL tol = -1.0)
