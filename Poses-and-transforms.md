@@ -1,4 +1,4 @@
-Ravelin considers _poses_ (an identical concept to a _frame_), which is a translation and orientation in 2D or 3D. Poses (**Pose2**/**Pose3**) can be defined with respect to another pose using the `rpose` field of the pose (which points to another pose using a `shared_ptr`); if the pose is defined with respect to the global frame, the pointer should be null.
+Ravelin considers _poses_ (an identical concept to a _frame_) that consist of translation and orientation in 2D or 3D. Poses (**Pose2**/**Pose3**) can be defined with respect to another pose using the `rpose` field of the pose (which points to another pose using a `shared_ptr`); if the pose is defined with respect to the global frame, the pointer should be null.
 
 If pose A is to be referenced by pose B, pose A should be setup using a `shared_ptr`. 
 
