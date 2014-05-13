@@ -9,7 +9,7 @@ _On the remainder of this page, MatrixNx refers to either MatrixNd or MatrixNf; 
 
 ### General matrices
 
-_Inverts a square matrix:_
+_Inverts a square matrix:_ (it is generally a bad idea to invert matrices, with respect to both computational efficiency and numerical robustness) 
 
     template <typename X> X& LinAlgx::invert(X& A);
 
