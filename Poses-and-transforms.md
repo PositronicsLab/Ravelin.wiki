@@ -1,5 +1,7 @@
 Ravelin considers _poses_ (an identical concept to a _frame_), which is a translation and orientation in 2D or 3D. Poses can be defined with respect to another pose using the `rpose` field of the pose (which points to another pose using a `shared_ptr`); if the pose is defined with respect to the global frame, the pointer should be null.
 
+If pose A is to be referenced by pose B, pose A should be setup using a `shared_ptr`. 
+
 ### Include files
     #include <Ravelin/Pose2d.h>
     #include <Ravelin/Pose2f.h>
@@ -11,6 +13,8 @@ Ravelin considers _poses_ (an identical concept to a _frame_), which is a transl
     #include <Ravelin/Transform3f.h>
 
 ### Circular pose references
+
+Circular pose references (A relative to B relative to C relative to A) is not supported for two reasons: the `shared_ptr` reference counting will not work properly (meaning memory will not be freed)and the algorithm that computes transformations between poses will not terminate.
 
 ### Converting between poses
 
