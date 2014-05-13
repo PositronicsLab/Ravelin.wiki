@@ -9,13 +9,9 @@ _On the remainder of this page, MatrixNx refers to either MatrixNd or MatrixNf; 
 
 ### General matrices
 
-_Inverts a square matrix:_ (it is generally a bad idea to invert matrices, with respect to both computational efficiency and numerical robustness) 
+_Inverts a square matrix_ (it is generally a bad idea to invert matrices, with respect to both computational efficiency and numerical robustness): 
 
     template <typename X> X& LinAlgx::invert(X& A);
-
-_Solves a system of linear equations AX=B for X:_
-
-    template <typename X, typename Y> Y& LinAlgx::solve_fast(X& A, Y& XB);
 
 Inversion example:
 
@@ -23,6 +19,10 @@ Inversion example:
     ...
     LinAlgd _LA;
     _LA.invert(A);  // inverse of A will be returned in A
+
+_Solves a system of linear equations AX=B for X (X can be a vector or a matrix):_
+
+    template <typename X, typename Y> Y& LinAlgx::solve_fast(X& A, Y& XB);
 
 Solution example:
 
@@ -37,7 +37,7 @@ Solution example:
     static X& LinAlgx::inverse_LU(X& M, const std::vector<int>& pivwork);
     static X& LinAlgx::solve_LU_fast(const Y& M, bool transpose, const std::vector<int>& pivwork, X& XB)
 
-It is recommended that you use the `solve_LU_fast(.)` function, if possible, instead of `inverse_LU(.)`: the former is faster and more stable numerically.
+Again, it is recommended that you use the `solve_LU_fast(.)` function, if possible, instead of `inverse_LU(.)`: the former is faster and more stable numerically.
 
 Solution example:
 
@@ -52,14 +52,18 @@ Solution example:
     _LA.inverse_LU(A, pivwork);  // inverse of A will be returned in A
 ### Tridiagonal solving
 
-Solves a tridiagonal matrix 
+Solves a tridiagonal matrix:
 
+    // d is the diagonal of the matrix, dl is the sub-diagonal, and du is the super diagonal
+    // X can be a vector or matrix
     template <typename X> static X& LinAlgx::solve_tridiagonal_fast(VectorNx& dl, VectorNx& d, VectorNx& du, X& XB);
 
 ### Triangular matrix solving
 
 Systems of linear equations with either upper or lower triangular matrices are solved with the following method:
 
+    // utri indicates whether the matrix is upper triangular or lower triangular
+    // if transpose_A is set to 'true', then the system A'X = B is solved 
     static template <typename X, Y> X& LinAlgx::solve_tri_fast(const Y& A, bool utri, bool transpose_A, X& XB)
 
 Note that the matrix storage is not compact (approximately half of the space is wasted).
@@ -74,7 +78,7 @@ Example:
 
 ### Symmetric positive-definite factorization and systems
 
-Cholesky factorization can be applied to symmetric, positive definite matrices; the `factor_chol(.)` function is also an effective method (O(n^3) but fast) for determining whether a matrix is "safely" positive definite (for purposes of numerical robustness). 
+Cholesky factorization can be applied to symmetric, positive definite matrices; the `factor_chol(.)` function is also an effective method (O(n^3) but fast) for determining whether a matrix is positive definite. 
 
     template <typename X> static bool LinAlgx::factor_chol(X& A)
     template <typename X, Y> static X& LinAlgx::solve_chol_fast(const Y& M, X& XB)
