@@ -1,3 +1,5 @@
+"Spatial quantities" includes all necessary quantities used in 3D rigid body kinematics and dynamics computations.
+
 ### Include files
     #include <Ravelin/SAcceld.h>
     #include <Ravelin/SAccelf.h>
