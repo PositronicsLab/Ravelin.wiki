@@ -19,6 +19,20 @@ Each spatial quantity must be defined with respect to a particular frame (even i
 ### Spatial velocities and accelerations
 Spatial velocities and accelerations are defined using the convention in Featherstone's 1987 book (Robot Dynamics Algorithms), with the top three components of the vector representing the angular velocity/acceleration and the bottom three components representing the linear velocity/acceleration.
 
+    // example: shows setting up a angular velocity of [ 0 1 0 ] and linear velocity of [ 2 2 2 ] for a
+    // rigid body
+    // 1. create the pose object
+    shared_ptr<Pose3d> P(new Pose3d);
+
+    // 2. we'll have this pose represent the position and orientation of the rigid body's inertial frame
+    // ... (init the position and orientation here)
+
+    // 3. setup the velocity
+    // note that the linear and angular velocity vectors must be defined in the proper frame as well
+    SVelocityd v(P);
+    P.set_linear(Vector3d(2,2,2,P));
+    P.set_angular(Vector3d(0,1,0,P));
+
 ### Spatial forces and momenta
 Spatial forces and momenta are defined using the convention in Featherstone's 1987 book (Robot Dynamics Algorithms), with the top three components of the vector representing the force/linear momentum components and the bottom three components representing the torque/angular momentum components.
 
