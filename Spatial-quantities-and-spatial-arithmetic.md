@@ -59,7 +59,7 @@ The `SpatialRBInertia`x class represents the core properties of rigid body dynam
 
 where `hx` is the skew symmetric matrix determined by the tensor form of `h` and `I` is the 3x3 identity matrix.
 
-**Example: working with rigid body spatial forces and inertias **
+**Example: working with rigid body spatial forces and inertias**
 
     // create the pose object
     shared_ptr<Pose3d> P(new Pose3d);
