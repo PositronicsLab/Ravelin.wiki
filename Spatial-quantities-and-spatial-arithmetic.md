@@ -51,13 +51,27 @@ Spatial velocities and accelerations are defined using the convention in Feather
 ### Spatial forces and momenta
 Spatial forces and momenta are defined using the convention in Featherstone's 1987 book (Robot Dynamics Algorithms), with the top three components of the vector representing the force/linear momentum components and the bottom three components representing the torque/angular momentum components.
 
-**Example: working with rigid body spatial forces**
+### Spatial rigid body inertias 
+The `SpatialRBInertia`x class represents the core properties of rigid body dynamics inertia- mass, center-of-mass, and moment of inertia (MoI) matrix using a relatively sparse representation (only 10 floating point values are necessary because the MoI matrix is symmetric; Ravelin stores the full matrix and thus consumes 13 floating point values). The key values are: `m`, the mass of the rigid body; `J`, the MoI matrix; and `h` the vector from the origin of the reference frame to the center of mass. These values give rise to the following 6x6 matrix:
+
+    | -hx*m         I*m  |
+    | J - hx*hx*m   hx*m |
+
+where `hx` is the skew symmetric matrix determined by the tensor form of `h` and `I` is the 3x3 identity matrix.
+
+**Example: working with rigid body spatial forces and inertias **
 
     // create the pose object
     shared_ptr<Pose3d> P(new Pose3d);
 
     // we'll have this pose represent the position and orientation of the rigid body's inertial frame
     // ... (init the position and orientation here)
+
+    // setup the inertia in the inertial frame, which we assume is defined at the center-of-mass of the body
+    SpatialRBInertiad J(P);
+    J.m = 1.0;           // mass of 1.0
+    J.h.set_zero();      // inertia defined relative to center-of-mass
+    J.J.set_identity();  // the rotational inertia
 
     // setup the force
     // note that the force and torque vectors must be defined in the proper frame as well
@@ -73,13 +87,9 @@ Spatial forces and momenta are defined using the convention in Featherstone's 19
     double ty = P[4];
     double tz = P[5];
 
-### Spatial rigid body inertias 
-The `SpatialRBInertia`x class represents the core properties of rigid body dynamics inertia- mass, center-of-mass, and moment of inertia (MoI) matrix using a relatively sparse representation (only 10 floating point values are necessary because the MoI matrix is symmetric; Ravelin stores the full matrix and thus consumes 13 floating point values). The key values are: `m`, the mass of the rigid body; `J`, the MoI matrix; and `h` the vector from the origin of the reference frame to the center of mass. These values give rise to the following 6x6 matrix:
+    // compute the acceleration in the global frame
+    SAcceld a0 = Pose3d::transform(GLOBAL, J.inverse_mult(f));
 
-    | -hx*m         I*m  |
-    | J - hx*hx*m   hx*m |
-
-where `hx` is the skew symmetric matrix determined by the tensor form of `h` and `I` is the 3x3 identity matrix.
 
 ### Spatial articulated body inertias
 Spatial "articulated body inertias" come from the O(n) recursive algorithms of Featherstone and others that treat an articulated body as a handle and ***fill this in***. Such matrices have the form:
