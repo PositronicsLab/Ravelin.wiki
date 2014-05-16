@@ -25,4 +25,4 @@ As noted above, Ravelin does not distinguish internally between _vectors_ (for w
 
     // transform the vector and point to the global frame
     Vector3d vec0 = Pose3d::transform_vector(GLOBAL, vec);  // transformed to [ 0 1 0 ]
-    Vector3d pt0 = Pose3d::transform_pt(GLOBAL, pt);        // transformed to [ 1 1 0 ]
+    Vector3d pt0 = Pose3d::transform_point(GLOBAL, pt);     // transformed to [ 1 1 0 ]
