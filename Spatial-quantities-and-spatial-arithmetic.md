@@ -1,6 +1,6 @@
 "Spatial quantities" includes all necessary quantities used in 3D rigid body kinematics and dynamics computations and includes spatial velocity, acceleration, forces, momentum, and inertia. Velocity, acceleration, forces, and momentum are vectors (six-dimensional vectors) while inertia is densely represented as a 6x6 matrix (with a sparse representation depending on the inertia type). 
 
-Each spatial quantity must be defined with respect to a particular frame (even if that frame is the ``global'' or absolute frame): each of the data structures discussed below has a field, `pose` that determines the pose that the quantity is defined within.
+Each spatial quantity must be defined with respect to a particular frame (even if that frame is the ``global'' or absolute frame, which is denoted by a null 'shared_ptr' or the 'GLOBAL' constant): each of the data structures discussed below has a field, `pose` that determines the pose that the quantity is defined within.
 
 ### Include files
     #include <Ravelin/SAcceld.h>
