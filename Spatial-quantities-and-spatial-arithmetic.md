@@ -19,7 +19,7 @@ Each spatial quantity must be defined with respect to a particular frame (even i
 ### Spatial velocities and accelerations
 Spatial velocities and accelerations are defined using the convention in Featherstone's 1987 book (Robot Dynamics Algorithms), with the top three components of the vector representing the angular velocity/acceleration and the bottom three components representing the linear velocity/acceleration.
 
-    **Example: working with rigid body spatial velocities**
+**Example: working with rigid body spatial velocities**
 
     // create the pose object
     shared_ptr<Pose3d> P(new Pose3d);
@@ -51,7 +51,7 @@ Spatial velocities and accelerations are defined using the convention in Feather
 ### Spatial forces and momenta
 Spatial forces and momenta are defined using the convention in Featherstone's 1987 book (Robot Dynamics Algorithms), with the top three components of the vector representing the force/linear momentum components and the bottom three components representing the torque/angular momentum components.
 
-    **Example: working with rigid body spatial forces**
+**Example: working with rigid body spatial forces**
 
     // create the pose object
     shared_ptr<Pose3d> P(new Pose3d);
