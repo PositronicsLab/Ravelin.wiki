@@ -13,7 +13,8 @@ Ravelin represents both points and vectors without distinction. However, Ravelin
 ### Distinguishing between points and vectors
 As noted above, Ravelin does not distinguish internally between _vectors_ (for which transformations preserve length) and _points_ (for which transformations do not preserve length). The example below shows the difference.
 
-    // define a pose with a 90 degree rotation around the x-axis followed by a 1-unit along the global y-axis 
+    // define a pose with a 90 degree rotation around the x-axis followed 
+    // by a 1-unit along the global y-axis 
     shared_ptr<Pose3d> P(new Pose3d);
     P->x = Origin3d(0,1,0);
     P->q = AAngle3d(1,0,0,M_PI_2);
