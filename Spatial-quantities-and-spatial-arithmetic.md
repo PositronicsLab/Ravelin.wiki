@@ -73,16 +73,6 @@ Spatial forces and momenta are defined using the convention in Featherstone's 19
     double ty = P[4];
     double tz = P[5];
 
-
-
-    // get the torque out velocity (dangerous: no frame checking!)
-    P[0] = ax;
-    P[1] = ay;
-    P[2] = az;
-
-    // convert the velocity to the global frame
-    SVelocityd v0 = Pose3d::transform(GLOBAL, v);
-
 ### Spatial rigid body inertias 
 The `SpatialRBInertia`x class represents the core properties of rigid body dynamics inertia- mass, center-of-mass, and moment of inertia (MoI) matrix using a relatively sparse representation (only 10 floating point values are necessary because the MoI matrix is symmetric; Ravelin stores the full matrix and thus consumes 13 floating point values). The key values are: `m`, the mass of the rigid body; `J`, the MoI matrix; and `h` the vector from the origin of the reference frame to the center of mass. These values give rise to the following 6x6 matrix:
 
