@@ -4,7 +4,7 @@ Matrix and vector support is not provided for integers, longs, etc. Additionally
 
     Origin3d x = Origin3f(1.0f, 2.0f, 3.0f);
 
-Such statements can be effected through use of iterators, however, as the following shows:
+Such needs can be realized through use of iterators, however, as the following shows:
 
     Origin3d x;
     Origin3f y(1.0f, 2.0f, 3.0f);  
