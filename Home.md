@@ -17,7 +17,7 @@ Ravelin is a C++-based library geared toward robotics development with the follo
 * Iterators, which provides compatibility with STL and Boost algorithms 
 * Straightforward semantics on memory allocation toward programming for real-time systems
 * Rigid body kinematics and dynamics computation, including poses, velocities, accelerations, inertias (both rigid body and articulated body), momenta, and forces  
-* **Frame checking**: kinematic and dynamic quantities combined in different frames throw exceptions  
+* **Frame checking**: operations on kinematic and dynamic quantities defined in different frames throw exceptions  
 
 ### Why should you use Ravelin?
 
