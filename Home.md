@@ -7,7 +7,7 @@
 [Documentation](Documentation)
 
 # What is Ravelin?
-I developed Ravelin to provide the usability of Eigen's C++ matrix, vector, and linear algebra library without the drawbacks, which include slow compile times, incompatibility with STL/Boost algorithms, and difficulty of writing code that does not allocate memory in real-time. Though the problems above can be mitigated, there is one aspect of Eigen I cannot tolerate: the code is too new. Libraries for linear algebra require years to sort out the bugs (LAPACK was developed in the 70's and has remained fairly stable since then, and bugs still emerge).    
+I developed Ravelin to provide the usability of Eigen's C++ matrix, vector, and linear algebra library without the drawbacks, which include slow compile times, incompatibility with STL/Boost algorithms, and difficulty of writing code that does not allocate memory in real-time. Though the problems above can be mitigated, there is one aspect of Eigen that is not so easily solved: the code is too new. Libraries for linear algebra require years to sort out the bugs (LAPACK was developed in the early 90's and has remained fairly stable since then, and yet bugs still emerge).    
 
 ### Specifics
 Ravelin is a C++-based library geared toward robotics development with the following features:
