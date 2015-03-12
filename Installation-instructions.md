@@ -1,14 +1,46 @@
-Ravelin has been tested on Mac OS X and Linux (Ubuntu).
+### Architecture
+* Linux and OS X are officially supported OS's.
+* __Ravelin__ is not officially supported on Windows, but we suspect it will work.
 
-### Required libraries
+### Installing __Ravelin__ on Debian/Ubuntu from binaries
 
-The following libraries are required:
-* Boost
-* ATLAS (Linux only)
+Add ppa gwu-positronics/ravelin to your software sources, update, and install __Ravelin__:
+```
+$ sudo add-apt-repository ppa:gwu-positronics/ravelin
+$ sudo apt-get update
+$ sudo apt-get install ravelin
+```
 
-### Installation
+### Installing __Ravelin__ from source
 
-Ravelin uses a CMake-based installation system and builds like any other CMake-based project.
-The following installation option is provided:
+#### The following packages are required for building from source:
+* cmake
+* liblapack3-dev
+* libatlas-dev
+* libboost-dev
+```
+$ sudo apt-get install cmake liblapack3-dev libatlas-dev libboost-dev
+```
 
-* **DISABLE_EXCEPT** This option disables frame checking (and subsequent frame exceptions). We recommend you set this option to _OFF_ until your software is reliably bug-free.
+#### Download the source code
+You can then download the source from _Github_:
+```
+$ git clone https://github.com/PositronicsLab/Ravelin
+$ cd Ravelin
+```
+
+#### Configure and build
+Now install __Ravelin__ from source using a standard CMake process (i.e., create a build directory, run `cmake`, then `make`, then `make install`):
+
+```
+Ravelin $ mkdir build
+Ravelin $ cd build/
+Ravelin/build $ cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo 
+Ravelin/build $ make
+Ravelin/build $ sudo make install
+```
+
+#### Useful build options
+* **DISABLE_EXCEPT** This option disables frame checking (and throwing subsequent frame exceptions). We recommend you set this option to _OFF_ until your software is reliably bug-free.
+
+[[Wiki home|Home]]
