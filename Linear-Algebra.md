@@ -32,6 +32,8 @@ Solution example:
     _LA.solve_fast(A, B);  // solution will be in B
 
 ### LU factorization, inversion, and solving
+LU factorization requires an integer vector as workspace. 
+
     static bool LinAlgx::factor_LU(X& A, std::vector<int>& pivwork)
     static X& LinAlgx::inverse_LU(X& M, const std::vector<int>& pivwork);
     static X& LinAlgx::solve_LU_fast(const Y& M, bool transpose, const std::vector<int>& pivwork, X& XB)
