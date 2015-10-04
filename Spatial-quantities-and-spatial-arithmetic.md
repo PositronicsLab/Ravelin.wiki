@@ -61,6 +61,9 @@ where `hx` is the skew symmetric matrix determined by the tensor form of `h` and
 
 **Example: working with rigid body spatial forces and inertias**
 
+    // name the global frame in 3D
+    const shared_ptr<const Pose3d> GLOBAL_3D;
+
     // create the pose object
     shared_ptr<Pose3d> P(new Pose3d);
 
@@ -72,6 +75,7 @@ where `hx` is the skew symmetric matrix determined by the tensor form of `h` and
     J.m = 1.0;           // mass of 1.0
     J.h.set_zero();      // inertia defined relative to center-of-mass
     J.J.set_identity();  // the rotational inertia
+    J.pose = P;
 
     // setup the force
     // note that the force and torque vectors must be defined in the proper frame as well
@@ -79,20 +83,17 @@ where `hx` is the skew symmetric matrix determined by the tensor form of `h` and
     f.set_force(Vector3d(1,1,1,P));   // force of [ 1 1 1 ]
     f.set_torque(Vector3d(0,0,0,P));  // no torque
 
-    // convert the force to the global frame; in general, there will now be a non-zero torque
-    SForced f0 = Pose3d::transform(GLOBAL, f);
-
     // get the torque out (note that the conversion discards the frame information)
     double tx = P[3];
     double ty = P[4];
     double tz = P[5];
 
     // compute the acceleration in the global frame
-    SAcceld a0 = Pose3d::transform(GLOBAL, J.inverse_mult(f));
+    SAcceld a0 = Pose3d::transform(GLOBAL_3D, J.inverse_mult(f));
 
 
 ### Spatial articulated body inertias
-Spatial "articulated body inertias" come from the O(n) recursive algorithms of Featherstone and others that treat an articulated body as a handle and ***fill this in***. Such matrices have the form:
+Spatial "articulated body inertias" come from the O(n) recursive algorithms of Featherstone and others that treat an articulated body as a handle. Such matrices have the form:
 
     | H' M |
     | J  H |
