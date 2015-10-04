@@ -18,10 +18,10 @@ Circular pose references (A relative to B relative to C relative to A) is not su
 
 ### Converting between poses
 
-Converting quantities (for example, points, vectors, inertias) between poses can conceivably be computationally intense. A common link must be established between the poses such that conversion is possible. The algorithm for finding this link **proceeds in the following manner.** Given that the process is potentially computationally intensive, the computationally expense can be mitigated in the following ways: 1) the user can keep from creating long chains of poses; 2) the user can break the chain using `update_relative_pose(.)` (see below); or 3) a Transform2/3 can be used to compute the transformation between two poses (see below). 
+The running time necessary to convert quantities (for example, points, vectors, inertias) between poses will be proportional to the number of relative poses in a chain (imagine Pose A is defined relative to Pose B, which is defined relative to Pose C, etc.) Conversion is performed automatically (and lazily) using an algorithm that establishes a common link between the poses. The computationally expense can be mitigated in the following ways: 1) the user can keep from creating long chains of poses; 2) the user can break the chain using `update_relative_pose(.)` (see below); or 3) a Transform2/3 can be used to compute the transformation between two poses (see below) for repeated evaluations. 
 
 ### Updating relative poses
-If one wants to update the relative pose of pose A _while retaining the overall pose in the world_, the `update_relative_pose(.)` method should be used. The example below illustrates this:
+If one wants to update the relative pose of pose A _while retaining the absolute pose in the world_, the `update_relative_pose(.)` method should be used. The example below illustrates this:
 
     // create two poses
     shared_ptr<Pose3d> P1(new Pose3d);
@@ -37,11 +37,11 @@ If one wants to update the relative pose of pose A _while retaining the overall 
     // change pose 2 to refer to the global frame
     P2->update_relative_pose(GLOBAL);
 
-    // P2->x is equal to (1,0,0)
+    // P2->x is now equal to (1,0,0)
 
 ### Transform2 and Transform3
 
-Transform objects provide a fast transformation between two poses. These objects are particularly useful (yielding computational efficiency) if the source and/or target pose is the start of a chain of poses. Note that _the transform objects are not automatically updated to reflect changes in the composing poses_.
+Transform objects allow the user to convert between two frames related through a long chain of poses using a single operation: if quantities are to be converted between the two poses repeatedly, a Transform2/3 object should be used in place of automatic (lazy) conversion. Note that _the transform objects are not automatically updated to reflect changes in the composing poses_.
 
 A transform can be obtained from the `calc_relative_pose(.)` method:
 
@@ -49,12 +49,24 @@ A transform can be obtained from the `calc_relative_pose(.)` method:
     shared_ptr<Pose3d> source(new Pose3d);
     shared_ptr<Pose3d> dest(new Pose3d);
 
+    // set a chain of poses
+    source->rpose = A;
+    A->rpose = B;
+    B->rpose = C;
+    C->rpose = target;
+
     // populate the pose data here
     // ...
 
     // create the transform
     Transform3d destTsource = Pose3d::calc_relative_pose(source, dest);
 
-    // transform a point to see how it works
+    // transform the two points lazily - this is slow b/c the chain of poses must be traversed twice 
     Vector3d pt_source(1, 1, 0, source);
-    Vector3d pt_dest = destTsource.transform_point(pt_source);
+    Vector3d pt2_source(2, 3, 1, source);
+    Vector3d pt_dest = Pose3d::transform_point(pt_source);
+    Vector3d pt2_dest = Pose3d::transform_point(pt2_source);
+
+    // transform the same two points - this is faster
+    Vector3d pt_dest_ = destTsource.transform_point(pt_source);
+    Vector3d pt2_dest_ = destTsource.transform_point(pt2_source);
