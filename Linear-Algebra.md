@@ -1,5 +1,4 @@
-Some of the functions below are static; some require a **LinAlg** object because work storage is used. To ensure real-time performance, you should call the relevant linear algebraic functions (for example, `solve_LS_fast(.)`)
-using dummy inputs allocated to the largest anticipated side on your object.
+Some of the functions below are static; some require a **LinAlg** object because temporary storage is necessary. For real-time applications, you should call the relevant linear algebraic functions (for example, `solve_LS_fast(.)`) using dummy inputs allocated to the largest anticipated side on your object before real-time execution begins.
 
 _On the remainder of this page, MatrixNx refers to either MatrixNd or MatrixNf; VectorNx refers to either VectorNd or VectorNf; LinAlgx refers to either LinAlgd or LinAlgf._
 
