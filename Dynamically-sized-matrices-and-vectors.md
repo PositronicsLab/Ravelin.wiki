@@ -69,7 +69,7 @@ The last three lines above can be reduced to a single line (`X.row(3) = Y.row(0)
     Y.set_row(0, work);     
 
 ### Copying non-contiguous blocks
-The `select(.)` matrix and vector functions allows one to copy or set rows, columns, or blocks of non-contiguous entries in a matrix. For example:
+Rows, columns, or blocks of non-contiguous entries in a matrix can be copied or set using the `select(.)` matrix and vector functions. For example:
 
     std::list<unsigned> rows;
     MatrixNd source(5, 5), dest(3, 5);
