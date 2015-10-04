@@ -21,6 +21,7 @@ Ravelin is a C++ library for rigid body and multi-rigid body kinematics and dyna
 
 ### Matrix/vector arithmetic and linear algebra specifics
 Ravelin wraps BLAS and LAPACK in place of Eigen.
+* Arithmetic with zero-dimensional matrices/vectors supported 
 * Matrix/vector arithmetic and linear algebra through very reliable BLAS and LAPACK libraries
 * Efficient block operations on matrices and vectors (similar to Eigen's _segment()_ and _block()_ functions)
 * Minimum templated C++ code for fast compilation
