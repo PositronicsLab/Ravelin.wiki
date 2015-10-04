@@ -4,6 +4,8 @@ Ravelin supports the following types of representations for orientation:
 
 Each type within a class (2D/3D) can be converted to any other type via simple assignment, for example: `Matrix3d R = AAngled(0,1,0,M_PI_2)`
 
+No matrices carry any pose information, so they only operate on frameless types (`Origin2d`, `Origin2f`, `Origin3d`, `Origin3f`). 
+
 ### Include files
     #include <Ravelin/AAngled.h>
     #include <Ravelin/AAnglef.h>
