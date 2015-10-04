@@ -52,7 +52,7 @@ Spatial velocities and accelerations are defined using the convention in Feather
 Spatial forces and momenta are defined using the convention in Featherstone's 1987 book (Robot Dynamics Algorithms), with the top three components of the vector representing the force/linear momentum components and the bottom three components representing the torque/angular momentum components.
 
 ### Spatial rigid body inertias 
-The `SpatialRBInertia`x class represents the core properties of rigid body dynamics inertia- mass, center-of-mass, and inertia matrix using a relatively sparse representation (only 10 floating point values are necessary because the inertia matrix is symmetric; Ravelin stores the full matrix and thus consumes 13 floating point values). The key values are: `m`, the mass of the rigid body; `J`, the inertia matrix; and `h` the vector from the origin of the reference frame to the center of mass. These values produce the following 6x6 matrix:
+The `SpatialRBInertiaf` and `SpatialRBInertiad` classes represents the core properties of rigid body dynamics inertia- mass, center-of-mass, and inertia matrix using a relatively sparse representation (only 10 floating point values are necessary because the inertia matrix is symmetric; Ravelin stores the full matrix and thus consumes 13 floating point values). The key values are: `m`, the mass of the rigid body; `J`, the inertia matrix; and `h` the vector from the origin of the reference frame to the center of mass. These values produce the following 6x6 matrix:
 
     | -hx*m         I*m  |
     | J - hx*hx*m   hx*m |
