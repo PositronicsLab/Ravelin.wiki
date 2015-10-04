@@ -1,16 +1,16 @@
-## Euler and spatial representations for orientation
+### Euler and spatial representations for orientation
 
-## Generalized coordinates
+### Generalized coordinates
 
-## Generalized velocities
+### Generalized velocities
 
-## Generalized accelerations
+### Generalized accelerations
 
-## Generalized inertias
+### Generalized inertias
 
-## Generalized forces
+### Generalized forces
 
-## Putting it together: example of Euler integration
+### Putting it together: example of Euler integration
 
     // integrates a dynamic body forward by applying gravitational forces along the 
     void integrate_euler(boost::shared_ptr<Ravelin::DynamicBodyd> body, double dt)
