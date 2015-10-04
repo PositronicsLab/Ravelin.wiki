@@ -8,6 +8,10 @@
 
 [Spatial quantities and spatial arithmetic](Spatial quantities and spatial arithmetic)
 
+[Rigid and multi-rigid bodies](Rigid and multi-rigid bodies)
+
+[Generalized quantities](Generalized quantities)
+
 [Dynamically sized matrices and vectors](Dynamically sized matrices and vectors)
 
 [Linear algebra](Linear algebra)
