@@ -133,7 +133,7 @@ Desired algorithms can be passed into the `pseudo_invert(.)` function, which pro
     MatrixNx& LinAlgx::pseudo_invert(MatrixNx& A, void (*svd)(MatrixNx&, MatrixNx&, VectorNx&, MatrixNx&), REAL tol=(REAL) -1.0);
     template <typename X, Y> X& LinAlgx::solve_LS_fast(Y& A, X& XB, SVD svd_algo, REAL tol)
 
-A generic SVD and least-squares function is available, which attempts to use the first SVD algorithm and falls back to the second in case the first fails. 
+A generic SVD and least-squares function is available, which attempts to use the first SVD algorithm and falls back to the second SVD algorithm in case the first fails. 
 
     template <typename X> void LinAlgx::svd(X& A, MatrixNx& U, VectorNx& S, MatrixNx& V)
     template <typename X, Y, Z, Vec> X& LinAlgx::solve_LS_fast(const Y& U, const Vec& S, const Z& V, X& XB, REAL tol = (REAL) -1.0)
