@@ -23,7 +23,7 @@ Elements can be accessed in a matrix using the (.) operator and in a vector usin
     X(3, 3) = 1.0;
     y[2] = 4.5;
 
-_If many elements are to be accessed, it is far more efficient to use iterators, described below._
+_If many elements are to be accessed, it is faster to use iterators, described below._
 
 ### Iterators
 Iterators permit the elements of matrices and vectors to be iterated over in an efficient, random-access manner toward use with STL algorithms. For example, one can compute the maximum element of a double-precision matrix:
