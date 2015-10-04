@@ -36,7 +36,7 @@ Iterators permit the elements of matrices and vectors to be iterated over in an 
 Two different types of iterators are provided: row iterators, e.g., `RowIteratord`, (that iterate over a matrix row by row) and column iterators, e.g., `ColumnIteratord` (that iterate over a matrix column by column). Iterators can be constant (e.g., `ColumnIteratord_const`) or non-constant (e.g., `ColumnIteratord`); only the latter type permits modifying the entries of the underlying matrix or vector.   
 
 ### Shared matrices and vectors
-A matrix or vector is analogous to a _block_ or _segment_, respectively, in Eigen. Shared matrices and vectors can be constant or non-constant. The following shows how one can add two blocks together.
+A shared matrix or vector is known as a "matrix view" in some libraries and is analogous to a _block_ or _segment_, respectively, in Eigen. Shared matrices and vectors can be constant or non-constant. The following shows how one can add two blocks together.
 
     MatrixNd X(10, 10), Y(10, 10);
     ...  // matrix values initialized here
