@@ -12,9 +12,9 @@
 
 ## Putting it together: example of Euler integration
 
-  // integrates a dynamic body forward by applying gravitational forces along the 
-  void integrate_euler(boost::shared_ptr<Ravelin::DynamicBodyd> body, double dt)
-  {
+    // integrates a dynamic body forward by applying gravitational forces along the 
+    void integrate_euler(boost::shared_ptr<Ravelin::DynamicBodyd> body, double dt)
+    {
       const double G = 9.8;  // acceleration due to gravity
       Ravelin::VectorNd gc, gv, gve, ga;
 
@@ -53,27 +53,27 @@
         // center of mass of the body and is aligned with the global frame)
         Ravelin::SForced f(0.0, -mg, 0.0, 0.0, 0.0, 0.0, rb->get_mixed_pose());
         rb->add_force(f);
+      }
+
+      // compute forward dynamics (calculate accelerations)
+      body->calc_fwd_dyn();
+
+      // get the current velocity using Euler parameters (if relevant)
+      body->get_generalized_velocity(Ravelin::DynamicBodyd::eEuler, gve);
+
+      // integrate the generalized velocity (using spatial parameters) forward
+      body->get_generalized_acceleration(ga);
+      body->get_generalized_velocity(Ravelin::DynamicBodyd::eSpatial, gv);
+      ga *= dt;
+      gv += ga;
+
+      // integrate the generalized position forward
+      body->get_generalized_coordinates_euler(gc);
+      gve *= dt;
+      gc += gve;
+      body->set_generalized_coordinates_euler(gc);
+
+      // *now* set the generalized velocity- velocity may be defined using 
+      // the body coordinates, so we want to set it last
+      body->set_generalized_velocity(Ravelin::DynamicBodyd::eSpatial, gv);
     }
-
-    // compute forward dynamics (calculate accelerations)
-    body->calc_fwd_dyn();
-
-    // get the current velocity using Euler parameters (if relevant)
-    body->get_generalized_velocity(Ravelin::DynamicBodyd::eEuler, gve);
-
-    // integrate the generalized velocity (using spatial parameters) forward
-    body->get_generalized_acceleration(ga);
-    body->get_generalized_velocity(Ravelin::DynamicBodyd::eSpatial, gv);
-    ga *= dt;
-    gv += ga;
-
-    // integrate the generalized position forward
-    body->get_generalized_coordinates_euler(gc);
-    gve *= dt;
-    gc += gve;
-    body->set_generalized_coordinates_euler(gc);
-
-    // *now* set the generalized velocity- velocity may be defined using 
-    // the body coordinates, so we want to set it last
-    body->set_generalized_velocity(Ravelin::DynamicBodyd::eSpatial, gv);
-  }
