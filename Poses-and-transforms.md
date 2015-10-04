@@ -14,7 +14,7 @@ If pose A is to be referenced by pose B, pose A should be initialized as a `shar
 
 ### Circular pose references
 
-Circular pose references (A relative to B relative to C relative to A) is not supported for two reasons: the `shared_ptr` reference counting will not work properly (meaning memory will not be freed)and the algorithm that computes transformations between poses will not terminate.
+Circular pose references (A relative to B relative to C relative to A) is not supported: the `shared_ptr` reference counting will not work properly (memory will not be freed)and the algorithm that computes transformations between poses will not terminate.
 
 ### Converting between poses
 
