@@ -12,9 +12,9 @@
 
 ## Putting it together: example of Euler integration
 
-    // integrates a dynamic body forward by applying gravitational forces along the 
-    void integrate_euler(boost::shared_ptr<Ravelin::DynamicBodyd> body, double dt)
-    {
+  // integrates a dynamic body forward by applying gravitational forces along the 
+  void integrate_euler(boost::shared_ptr<Ravelin::DynamicBodyd> body, double dt)
+  {
       const double G = 9.8;  // acceleration due to gravity
       Ravelin::VectorNd gc, gv, gve, ga;
 
