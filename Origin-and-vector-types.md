@@ -1,4 +1,4 @@
-Ravelin represents both points and vectors in 2D and 3D without distinction. However, Ravelin also treats points/vectors with and without frame information differently. The **Origin2x** and **Origin3x** types indicate the origin of a frame/pose and are not defined with respect to a frame. On the other hand, the **Vector2x** and **Vector3x** types indicate a point or vector defined with respect to a frame or pose and _thus carry frame information_. In other words, beware: **Origin2x** and **Origin3x** do not do any frame checking.
+Ravelin represents both points and vectors in 2D and 3D without distinction (we will elaborate upon this below). However, Ravelin also treats points/vectors with and without frame information differently. The **Origin2x** and **Origin3x** types indicate the origin of a frame/pose and are not defined with respect to a frame. On the other hand, the **Vector2x** and **Vector3x** types indicate a point or vector defined with respect to a frame or pose and _thus carry frame information_. In other words, beware: **Origin2x** and **Origin3x** do not do any frame checking.
 
 ### Include files
     #include <Ravelin/Origin2d.h>
