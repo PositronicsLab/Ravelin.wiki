@@ -14,7 +14,8 @@ Ravelin is a C++ library for rigid body and multi-rigid body kinematics and dyna
 * Composite Rigid Body Algorithm and Featherstone Articulated Body Algorithm implementations
 * Rigid body kinematics and dynamics computation, including poses, velocities, accelerations, inertias, momenta, and forces
 * Computes Jacobians and generalized forces, velocities, and inertias
-* Both explicit and implicit joint constraints supported: dynamics computable in minimal coordinates, absolute coordinates, or both (useful for mechanisms with kinematic loops)
+* Both explicit and implicit joint constraints supported: dynamics computable in minimal coordinates and absolute coordinates
+* Floating bases, tree-like kinematic topologies, and mechanisms with kinematic loops supported
 * **Frame checking**: operations on kinematic and dynamic quantities defined in different frames throw exceptions  
 * Results from all dynamics algorithms have been verified against Featherstone's MATLAB-based code  
 
