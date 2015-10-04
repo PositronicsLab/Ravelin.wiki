@@ -121,7 +121,7 @@ These functions compute a eigenvector decomposition of a matrix. By default, the
 
 ### SVD, least squares, and pseudo-inversion
 
-Two algorithms permit a very robust solution to the singular value decomposition (SVD) and solving least-squares problems using the SVD. If tolerances are not provided for least-squares algorithms, the algorithms attempt to set the tolerance automatically.
+Two algorithms permit a very robust solution to the singular value decomposition (SVD) and solving least-squares problems using the SVD. If tolerances are not provided for least-squares algorithms, the algorithms select such a tolerance automatically.
 
     template <typename X> void LinAlgx::svd1(X& A, MatrixNx& U, VectorNx& S, MatrixNx& V)
     template <typename X> void LinAlgx::svd2(X& A, MatrixNx& U, VectorNx& S, MatrixNx& V)
