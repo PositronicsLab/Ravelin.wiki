@@ -15,11 +15,13 @@ $ sudo apt-get install ravelin
 
 #### The following packages are required for building from source:
 * cmake
-* liblapack3-dev
-* libatlas-dev
-* libboost-dev
-```
-$ sudo apt-get install cmake liblapack3-dev libatlas-dev libboost-dev
+* BLAS (standard on OS X)
+* LAPACK (standard on OS X)
+* libxml2
+* Boost
+
+The necessary packages can be installed on Linux using:
+    $ sudo apt-get install cmake liblapack3-dev libatlas-dev libboost-dev libxml2-dev
 ```
 
 #### Download the source code
