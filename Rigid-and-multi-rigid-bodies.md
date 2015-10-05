@@ -6,7 +6,7 @@ Articulated bodies (also known as multi-rigid bodies) are comprised of joints an
 #### Implicit and explicit joint constraints
 Constraints for explicit joints never need to be considered directly; they are explicitly accounted for in the coordinates of an articulated body defined using independent coordinates. Implicit joint constraints are defined using equations that take the form **C(q)=0**, where **q** is the independent coordinates of a rigid or multi-rigid body. 
 
-When implicit constraints are used, the dynamics of multi-rigid bodies can no longer be modeled using ordinary differential equations: differential algebraic equations (DAEs) are necessary. The DAE looks like:
+When implicit constraints are used, the dynamics of multi-rigid bodies can no longer be modeled using ordinary differential equations: differential algebraic equations (DAEs) are necessary. The DAE for such a multi-rigid body system looks like:
 
     M*qdd = f + J'*F
     C(q) = 0
