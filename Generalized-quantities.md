@@ -1,8 +1,12 @@
 ### Euler and spatial representations for orientation
 
-TODO: talk about how generalized coords are def'd in mixed pose
+The minimal representation for orientation (Euler angles, roll-pitch-yaw, Tait-Bryan angles, etc.) of a rigid body in 3D admits singularities. Ravelin uses _Euler parameters_ (also known as "unit quaternions") for rigid body orientation, which are non-minimal, but computationally efficient and do not admit singularities.
 
 ### Generalized coordinates
+
+TODO: talk about how generalized coords are def'd in mixed pose
+
+
 
 For individual rigid bodies in 3D, the number of generalized coordinates uses a non-minimal representation of orientation (Euler parameters) that yields seven coordinates: three for position of the center of mass, include orientation (7 coordinates)
 - for articulated bodies def'd in minimal coordinates (RCArticulatedBody types) with a fixed base, number of coordinates equivalent to number of joint degrees of freedom 
