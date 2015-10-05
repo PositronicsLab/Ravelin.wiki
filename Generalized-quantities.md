@@ -10,7 +10,7 @@ For individual rigid bodies in 3D, the number of generalized coordinates uses a 
 - last six/seven coordinates correspond to floating base on rcarticulatedbody 
 
 ### Generalized accelerations
-- for rigid bodies, generalized accelerations will consist of six values (three linear accelerations and three angular accelerations)
+For rigid bodies, generalized accelerations are equivalent to _spatial_ accelerations: three components will correspond to linear acceleration and three components will correspond to angular accelerations.
 - for articulated bodies def'd in minimal coordinates (RCArticulatedBody types) with a floating base, number of acceleration values will be equal to number of joint degrees of freedom plus six
 
 ### Generalized velocities
