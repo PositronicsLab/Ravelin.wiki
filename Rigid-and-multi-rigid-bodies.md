@@ -42,4 +42,6 @@ All generalized quantity functions are defined for every dynamic body, meaning t
     }
 
 #### "Super" bodies
-It is often convenient to get the "super" body of a DynamicBody. The super body for a rigid body is just the rigid body. The super body for a rigid body _that is a link of a multi-rigid body_ will return a pointer to the RCArticulatedBody. 
+It is often convenient to get the "super" body of a DynamicBody. The super body for a rigid body is just the rigid body. The super body for a rigid body _that is a link of a multi-rigid body_ will return a pointer to the RCArticulatedBody. See the following example:
+
+    boost::shared_ptr<Ravelin::RCArticulatedBodyd> rcab = boost::dynamic_pointer_cast<Ravelin::RCArticulatedBodyd>(body->get_super_body());
