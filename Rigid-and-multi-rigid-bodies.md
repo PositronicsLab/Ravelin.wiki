@@ -1,9 +1,7 @@
 ### Rigid bodies
 
 ### Articulated bodies
-- made up of joints and links (rigid bodies)
-- will encapsulate articulated bodies def'd in absolute coordinates at a point in the future (for convenience)
-- reduced coordinates
+Articulated bodies (also known as multi-rigid bodies) are comprised of joints and links (multiple rigid bodies). Currently, all articulated bodies are of type `RCArticulatedBodyd` or `RCArticulatedBodyf`, meaning that the bodies are defined in reduced (aka minimal, independent) coordinates. Ravelin will eventually support articulated bodies defined purely in absolute coordinates (only for convenience).
 
 #### Implicit and explicit joint constraints
 Constraints for explicit joints never need to be considered directly; they are explicitly accounted for in the coordinates of an articulated body defined using independent coordinates. Implicit joint constraints are defined using equations that take the form **C(q)=0**, where **q** is the independent coordinates of a rigid or multi-rigid body. 
