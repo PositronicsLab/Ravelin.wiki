@@ -29,8 +29,8 @@ where M is the generalized inertia matrix, qdd is the generalized acceleration, 
 #### Dynamics algorithms
 For articulated bodies defined in independent coordinates (`RCArticulatedBodyd` and `RCArticulatedBodyf`), two dynamics algorithms are available (described below). Each algorithm will be faster in certain circumstances. The algorithm can be selected by changing the `algorithm_type` field of the articulated body.
 
-- eFeatherstone: Featherstone's Articulated Body Algorithm. This is an algorithm that runs in linear time in the number of degrees of freedom of the articulated body.
-- eCRB: the Composite Rigid Body Algorithm. This is a cubic time algorithm (in the number of degrees of freedom of the articulated body), which is nevertheless often faster than the linear time Featherstone algorithm 
+- `eFeatherstone`: Featherstone's Articulated Body Algorithm. This is an algorithm that runs in linear time in the number of degrees of freedom of the articulated body.
+- `eCRB`: the Composite Rigid Body Algorithm. This is a cubic time algorithm (in the number of degrees of freedom of the articulated body), which is nevertheless often faster than the linear time Featherstone algorithm 
 
 #### Dynamics computation frames
 Like the dynamics algorithms, dynamics can be computed in different frames. Particular frame choices will result in faster computations for certain bodies. Computation frame can be selected by calling the `set_computation_frame(.)` function for the body (rigid or articulated). The computation frame choices follow:
