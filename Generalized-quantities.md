@@ -6,8 +6,7 @@ The minimal representation for orientation (Euler angles, roll-pitch-yaw, Tait-B
 
 All generalized quantities are defined in a body's mixed pose (also known as it's gc [generalized coordinate] pose). This frame is:
 - _for a rigid body_: collocated with the rigid body's pose, but aligned with the global frame
-- _for an articulated body defined in minimal coordinates, with a floating base_: collocated with the pose of the base link, but aligned with the global frame
-- _for an articulated body defined in minimal coordinates, with a fixed base_: pose is not applicable
+- _for an articulated body defined in minimal coordinates_: collocated with the pose of the base link, but aligned with the global frame
 
 ### Generalized coordinates
 
