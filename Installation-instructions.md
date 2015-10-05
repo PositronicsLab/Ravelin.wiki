@@ -43,6 +43,6 @@ Ravelin/build $ sudo make install
 ```
 
 #### Useful build options
-* **DISABLE_EXCEPT** This option disables frame checking (and throwing subsequent frame exceptions). We recommend you set this option to _OFF_ until your software is reliably bug-free.
+* **DISABLE_EXCEPT** This option disables frame checking (and throwing subsequent frame exceptions). We recommend you set this option to _OFF_ unless you are very confident that your software is bug-free.
 
 [[Wiki home|Home]]
