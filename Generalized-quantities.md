@@ -1,6 +1,6 @@
-### Euler and spatial representations for orientation
+### Euler and spatial representations for rigid body orientation
 
-The minimal representation for orientation (Euler angles, roll-pitch-yaw, Tait-Bryan angles, etc.) of a rigid body in 3D admits singularities. Ravelin uses _Euler parameters_ (also known as "unit quaternions") for rigid body orientation, which are non-minimal, but computationally efficient and do not admit singularities.
+The minimal representation for orientation (Euler angles, roll-pitch-yaw, Tait-Bryan angles, etc.) of a rigid body in 3D admits singularities. Ravelin uses _Euler parameters_ (also known as "unit quaternions") for rigid body orientation, which are non-minimal, but computationally efficient and do not admit singularities. This issue is also relevant to to articulated bodies defined in minimal coordinates _with floating bases_.
 
 ### Generalized coordinates
 
@@ -8,10 +8,41 @@ TODO: talk about how generalized coords are def'd in mixed pose
 
 
 
-For individual rigid bodies in 3D, the number of generalized coordinates uses a non-minimal representation of orientation (Euler parameters) that yields seven coordinates: three for position of the center of mass, include orientation (7 coordinates)
-- for articulated bodies def'd in minimal coordinates (RCArticulatedBody types) with a fixed base, number of coordinates equivalent to number of joint degrees of freedom 
-- for articulated bodies def'd in minimal coordinates (RCArticulatedBody types) with a floating base, number of coordinates equivalent to number of joint degrees of freedom plus seven 
-- last six/seven coordinates correspond to floating base on rcarticulatedbody 
+For individual rigid bodies (i.e., rigid bodies not links in an articulated body) in 3D, the number of generalized coordinates will be composed of seven values: three for the position of the center of mass (the first three components of the generalized coordinate vector) and four for the Euler parameters (the last four components of the vector):
+
+    // outputs the position and axis-angle orientation of a rigid body
+    void output_coords(boost::shared_ptr<Ravelin::RigidBodyd> body)
+    {
+      Ravelin::VectorNd gc;
+      body->get_generalized_coordinates_euler(gc);
+      std::cout << "position: " << gc[0] << " " << gc[1] << " " << gc[2] << std::endl;
+      std::cout << "orientation: " << AAngled(Quatd(qc[3], qc[4], qc[5], gc[6])) << std::endl;
+    } 
+
+For articulated bodies defined in minimal coordinates (`RCArticulatedBodyf` and `RCArticulatedBodyd`), we consider two cases:
+- for fixed bases (i.e., the multi-rigid body is affixed to the environment), the number of coordinates is equivalent to number of joint degrees of freedom 
+- for floating bases, the number of coordinates is equivalent to the number of joint degrees of freedom, plus three for the floating base position, plus four for the floating base Euler parameters 
+
+    void output_coords(boost::shared_ptr<Ravelin::RCArticulatedBodyd> body)
+    {
+      // get the generalized coordinates
+      Ravelin::VectorNd gc;
+      body->get_generalized_coordinates_euler(gc);
+
+      // output it
+      if (body->is_floating_base())
+        std::cout << "joint position: " << gc << std::endl;
+      else 
+      {
+        const unsigned j = body->num_joint_dof_explicit());
+        Ravelin::SharedVectorNd q = gc.segment(0, j);
+        Ravelin::SharedVectorNd x = gc.segment(j, j+3);
+        Ravelin::Quatd quat(gc[j+3], gc[j+4], gc[j+5], gc[j+6]);
+        std::cout << "joint positions: " << q << std::endl;
+        std::cout << "floating base position: " << x << std::endl;
+        std::cout << "floating base orientation: " << Ravelin::AAngled(quat) << std::endl;
+      }
+    }
 
 ### Generalized accelerations
 **For rigid bodies**, generalized accelerations are equivalent to _spatial_ accelerations: three components will correspond to linear acceleration and three components will correspond to angular accelerations. **For articulated bodies** defined in minimal coordinates (`RCArticulatedBodyf` and `RCArticulatedBodyd`) _with a floating base_ and possessing `j` joint degrees of freedom, the first `j` components of the generalized acceleration vector will correspond to the joint accelerations. The next three components will correspond to the linear acceleration, and the final three components will correspond to the angular acceleration:
