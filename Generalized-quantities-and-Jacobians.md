@@ -204,15 +204,27 @@ For a articulated body with `j` degrees-of-freedom admitted by the joint constra
 
 Jacobians convert velocities from one set of coordinates to another. For example, Jacobians transform generalized velocities of a multi-rigid body to spatial velocities at a link. `DynamicBodyd` and `DynamicBodyf` objects all provide a method to compute Jacobians. The example below shows how to compute a velocity at a link in order to perform inverse kinematics with resolved motion rate control:
 
+Jacobians require two poses
+
     // performs a single iteration of Resolved Motion Rate Control
     void calcIK_RMRC(boost::shared_ptr<RCArticulatedBodyd> body, const SVelocityd& dx, boost::shared_ptr<RigidBodyd> end_eff, Ravelin::VectorNd& q)
     {
-      // compute the Jacobian at the current configuration
-      body->calc_jacobian(dx.pose, end_eff, J);
+      const boost::shared_ptr<const Ravelin::Pose3d> GLOBAL_3D;
+      const unsigned SPATIAL_D = 6;
+
+      // compute the Jacobian at the current configuration. We'll use the GLOBAL_3D frame 
+      // for the source pose below arbitrarily (since the base is fixed). The target pose
+      // should be in the same frame as the operational space differential.
+      assert(!body->is_floating_base()); 
       Ravelin::MatrixNd J;
+      body->calc_jacobian(GLOBAL_3D, dx.pose, end_eff, J);
+
+      // need to convert dx, with angular velocity on top, to linear velocity on top
+      q.resize(SPATIAL_D);
+      q[0] = dx[3];  q[1] = dx[4];  q[2] = dx[5];
+      q[3] = dx[0];  q[4] = dx[1];  q[5] = dx[2];
 
       // solve J*q = dx  (for simplicity of this example, we assume that J is square)
       Ravelin::LinAlgd LA;
-      q = dx;
       LA.solve_fast(J, q);
     }
