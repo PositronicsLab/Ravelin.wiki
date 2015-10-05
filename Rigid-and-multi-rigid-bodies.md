@@ -16,7 +16,7 @@ When implicit constraints are used, the dynamics of multi-rigid bodies can no lo
 where M is the generalized inertia matrix, qdd is the generalized acceleration, f are the generalized external forces, J is the Jacobian of C, ' is the transposition operator, and F is the vector of constraint forces.
 
 #### Joint types
-- Fixed: a joint that "welds" two rigid bodies together (highly efficient for articulated bodies defined in independent coordinates, highly inefficient when the joint is used for implicit constraints 
+- Fixed: a joint that "welds" two rigid bodies together (highly efficient for articulated bodies defined in independent coordinates, highly inefficient when the joint generates implicit constraints)
 - Revolute: a joint that admits a single rotational degree of freedom
 - Spherical: a true spherical joint, meaning that the joint can suffer from gimbal lock, where two axes become aligned and a rotational degree of freedom is lost 
 - Universal: a joint that admits two degrees of freedom along two orthogonal rotational axes
