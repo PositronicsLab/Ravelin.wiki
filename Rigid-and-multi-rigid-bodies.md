@@ -1,6 +1,8 @@
 ### Rigid bodies
 Rigid bodies (of type `RigidBodyd` and `RigidBodyf`) have three linear and three angular degrees of freedom (i.e., the bodies are defined in 3D). A rigid body object stores its position, orientation, velocity, acceleration, inertia, and forces acting upon it. Bodies can be disabled, meaning that they are considered to be fixed, giving them zero velocity and (effectively) infinite inertia.
 
+TODO: discuss pose types
+
 ### Articulated bodies
 Articulated bodies (also known as multi-rigid bodies) are comprised of joints (derived from type `Jointd` or `Jointf`) and links (multiple pointers to `RigidBodyf' and `RigidBodyd` objects). Currently, all articulated bodies are of type `RCArticulatedBodyd` or `RCArticulatedBodyf`, meaning that the bodies are defined in reduced (aka minimal, independent) coordinates. Ravelin will eventually support articulated bodies defined purely in absolute coordinates (only for convenience). 
 
@@ -20,6 +22,21 @@ where M is the generalized inertia matrix, qdd is the generalized acceleration, 
 - Spherical (`SphericalJointd` and `SphericalJointf`): a true spherical joint, meaning that the joint can suffer from gimbal lock, where two axes become aligned and a rotational degree of freedom is lost 
 - Universal (`UniversalJointd` and `UniversalJointf`): a joint that admits two degrees of freedom along two orthogonal rotational axes
 - Prismatic (`PrismaticJointd` and `PrismaticJointf`): a joint that admits one translational degree of freedom along an axis
+
+#### Dynamics algorithms
+TODO: fill in algorithm types and selections
+
+- eFeatherstone: Featherstone's Articulated Body Algorithm. This is an algorithm that runs in linear time in the number of degrees of freedom of the articulated body.
+- eCRB: the Composite Rigid Body Algorithm. This is a cubic time algorithm (in the number of degrees of freedom of the articulated body), which is nevertheless often faster than the linear time Featherstone algorithm 
+
+#### Dynamics computation frames
+TODO: talk about how to select them, why we have multiple frames
+TODO: talk about link = rigid body for an un-articulated body
+- `eGlobal`: all calculations are computed with respect to a frame at the origin. This selection readily admits numerical errors as bodies move away from the origin.
+- `eLink`: all calculations are computed with respect to the link's reference pose
+- `eLinkCOM`: all calculations are computed with respect to a frame centered at the link's center of mass but oriented with the world (i.e., the "mixed" or "generalized coordinate" pose)
+- `eLinkInertia`: all calculations are computed with respect to the link's inertial frame
+- `eJoint`: calculations are computed in a frame attached to each joint 
 
 ### Dynamic bodies
 Every rigid body and every articulated body is derived from type `DynamicBodyd` or `DynamicBodyf`. 
