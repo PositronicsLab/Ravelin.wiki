@@ -21,7 +21,9 @@ For individual rigid bodies (i.e., rigid bodies not links in an articulated body
 
 For articulated bodies defined in minimal coordinates (`RCArticulatedBodyf` and `RCArticulatedBodyd`), we consider two cases:
 - for fixed bases (i.e., the multi-rigid body is affixed to the environment), the number of coordinates is equivalent to number of joint degrees of freedom 
-- for floating bases, the number of coordinates is equivalent to the number of joint degrees of freedom, plus three for the floating base position, plus four for the floating base Euler parameters 
+- for floating bases, the number of coordinates is equivalent to the number of joint degrees of freedom, plus three for the floating base position, plus four for the floating base Euler parameters. 
+
+The code below illustrates these two cases:
 
     void output_coords(boost::shared_ptr<Ravelin::RCArticulatedBodyd> body)
     {
