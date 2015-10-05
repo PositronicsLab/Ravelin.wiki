@@ -63,13 +63,13 @@ Rigid body angular velocity components for rigid bodies and articulated bodies (
 Generalized inertias are symmetric and positive definite (unless a mass is erroneously zero or negative or the rigid body inertia matrix is not symmetric, positive definite).  
 
 For a rigid body, the generalized inertia will look like:
-    m*I    -hx*m
-    hx*m   J - m*hx*hx
+   m*I    -hx*m
+   hx*m   J - m*hx*hx
 where `I` is the 3x3 identity matrix, `m` is the mass, `J` is the inertia matrix, and `hx` is a skew symmetric tensor computed using the vector from the center of mass to the reference point on the rigid body. Let us call this matrix `M`.
 
 For articulated bodies, the generalized inertia matrix will take the form:
-    H   K
-    K'  M
+   H   K
+   K'  M
 where `M` is defined above, `K` is another matrix (best described by Featherstone, 1987), and `H` is known as the "joint space inertia matrix".
 
 
