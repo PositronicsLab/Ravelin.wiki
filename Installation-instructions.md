@@ -21,6 +21,7 @@ $ sudo apt-get install ravelin
 * Boost
 
 The necessary packages can be installed on Linux using:
+
     $ sudo apt-get install cmake liblapack3-dev libatlas-dev libboost-dev libxml2-dev
 
 #### Download the source code
