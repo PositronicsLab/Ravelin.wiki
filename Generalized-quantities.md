@@ -5,6 +5,7 @@
 - for rigid bodies, generalized coordinates include orientation (7 coordinates)
 - for articulated bodies def'd in minimal coordinates (RCArticulatedBody types) with a fixed base, number of coordinates equivalent to number of joint degrees of freedom 
 - for articulated bodies def'd in minimal coordinates (RCArticulatedBody types) with a floating base, number of coordinates equivalent to number of joint degrees of freedom plus seven 
+- last six/seven coordinates correspond to floating base on rcarticulatedbody 
 
 ### Generalized accelerations
 - for rigid bodies, generalized accelerations will consist of six values (three linear accelerations and three angular accelerations)
@@ -42,6 +43,8 @@ Rigid body angular velocity components for rigid bodies and articulated bodies (
 ### Generalized forces
 - layout of generalized forces
 - all external forces
+
+### Jacobians
 
 ### Putting it together: example of Euler integration
 
