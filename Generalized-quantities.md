@@ -10,8 +10,28 @@ For individual rigid bodies in 3D, the number of generalized coordinates uses a 
 - last six/seven coordinates correspond to floating base on rcarticulatedbody 
 
 ### Generalized accelerations
-For rigid bodies, generalized accelerations are equivalent to _spatial_ accelerations: three components will correspond to linear acceleration and three components will correspond to angular accelerations.
-- for articulated bodies def'd in minimal coordinates (RCArticulatedBody types) with a floating base, number of acceleration values will be equal to number of joint degrees of freedom plus six
+**For rigid bodies**, generalized accelerations are equivalent to _spatial_ accelerations: three components will correspond to linear acceleration and three components will correspond to angular accelerations. **For articulated bodies** defined in minimal coordinates (`RCArticulatedBodyf` and `RCArticulatedBodyd`) _with a floating base_ and possessing `j` joint degrees of freedom, the first `j` components of the generalized acceleration vector will correspond to the joint accelerations. The next three components will correspond to the linear acceleration, and the final three components will correspond to the angular acceleration:
+
+    void output_accel(boost::shared_ptr<Ravelin::RCArticulatedBodyd> body)
+    {
+      // get the generalized acceleration
+      Ravelin::VectorNd ga;
+      body->get_generalized_acceleration(ga);
+
+      // output it
+      if (body->is_floating_base())
+        std::cout << "joint acceleration: " << ga << std::endl;
+      else 
+      {
+        const unsigned j = body->num_joint_dof_explicit());
+        Ravelin::SharedVectorNd qdd = ga.segment(0, j);
+        Ravelin::SharedVectorNd xdd = ga.segment(j, j+3);
+        Ravelin::SharedVectorNd alpha = ga.segment(j+3, j+6);
+        std::cout << "joint acceleration: " << qdd << std::endl;
+        std::cout << "floating base linear acceleration: " << xdd << std::endl;
+        std::cout << "floating base angular acceleration: " << alpha << std::endl;
+      }
+    }
 
 ### Generalized velocities
 Rigid body angular velocity components for rigid bodies and articulated bodies (defined in independent coordinates) can be represented using a three dimensional representation or using the time derivative of Euler parameters. The generalized velocity functions allow converting between these representations, as the code fragment below shows:
