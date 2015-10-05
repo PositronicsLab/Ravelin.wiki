@@ -2,11 +2,14 @@
 
 The minimal representation for orientation (Euler angles, roll-pitch-yaw, Tait-Bryan angles, etc.) of a rigid body in 3D admits singularities. Ravelin uses _Euler parameters_ (also known as "unit quaternions") for rigid body orientation, which are non-minimal, but computationally efficient and do not admit singularities. This issue is also relevant to to articulated bodies defined in minimal coordinates _with floating bases_.
 
+### Frame for generalized quantities
+
+All generalized quantities are defined in a body's mixed pose (also known as it's gc [generalized coordinate] pose). This frame is:
+- _for a rigid body_: collocated with the rigid body's pose, but aligned with the global frame
+- _for an articulated body defined in minimal coordinates, with a floating base_: collocated with the pose of the base link, but aligned with the global frame
+- _for an articulated body defined in minimal coordinates, with a fixed base_: pose is not applicable
+
 ### Generalized coordinates
-
-TODO: talk about how generalized coords are def'd in mixed pose
-
-
 
 For individual rigid bodies (i.e., rigid bodies not links in an articulated body) in 3D, the number of generalized coordinates will be composed of seven values: three for the position of the center of mass (the first three components of the generalized coordinate vector) and four for the Euler parameters (the last four components of the vector):
 
