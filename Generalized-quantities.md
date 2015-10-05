@@ -1,8 +1,10 @@
 ### Euler and spatial representations for orientation
 
+TODO: talk about how generalized coords are def'd in mixed pose
+
 ### Generalized coordinates
 
-- for rigid bodies, generalized coordinates include orientation (7 coordinates)
+For individual rigid bodies in 3D, the number of generalized coordinates uses a non-minimal representation of orientation (Euler parameters) that yields seven coordinates: three for position of the center of mass, include orientation (7 coordinates)
 - for articulated bodies def'd in minimal coordinates (RCArticulatedBody types) with a fixed base, number of coordinates equivalent to number of joint degrees of freedom 
 - for articulated bodies def'd in minimal coordinates (RCArticulatedBody types) with a floating base, number of coordinates equivalent to number of joint degrees of freedom plus seven 
 - last six/seven coordinates correspond to floating base on rcarticulatedbody 
