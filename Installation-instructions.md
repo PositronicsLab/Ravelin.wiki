@@ -1,6 +1,6 @@
 ### Architecture
 * Linux and OS X are officially supported OS's.
-* __Ravelin__ is not officially supported on Windows, but we suspect it will work.
+* __Ravelin__ is not officially supported on Windows, but can be made to work without too much effort.
 
 ### Installing __Ravelin__ on Debian/Ubuntu from binaries
 
