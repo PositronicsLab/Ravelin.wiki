@@ -60,7 +60,7 @@ Rigid body angular velocity components for rigid bodies and articulated bodies (
 
 
 ### Generalized inertias
-- layout of generalized inertias
+Generalized inertias are laid out exactly as the quantities described above. For a rigid body, the generalized inertia will look like:
 
 ### Generalized forces
 - layout of generalized forces
