@@ -2,9 +2,9 @@
 Rigid bodies (of type `RigidBodyd` and `RigidBodyf`) have three linear and three angular degrees of freedom (i.e., the bodies are defined in 3D). A rigid body object stores its position, orientation, velocity, acceleration, inertia, and forces acting upon it. Bodies can be disabled, meaning that they are considered to be fixed, giving them zero velocity and (effectively) infinite inertia.
 
 Each rigid body has a number of poses associated with it than be queried, or occasionally set:
-- pose: this pose is defined with respect to an arbitrary point on the rigid body
-- inertial pose: this point is defined at the center of mass on the rigid body. The inertial pose could be defined such that the inertia matrix becomes a diagonal matrix, but Ravelin does not currently attempt this (small) optimization.
-- gc pose / mixed pose: this pose is collocated in absolute space with the primary pose but is aligned with the global frame (i.e., identity orientation). This is the pose used for generalized quantities (e.g., generalized inertia).
+- **pose**: this pose is defined with respect to an arbitrary point on the rigid body
+- **inertial pose**: this point is defined at the center of mass on the rigid body. The inertial pose could be defined such that the inertia matrix becomes a diagonal matrix, but Ravelin does not currently attempt this (small) optimization.
+- **gc pose / mixed pose**: this pose is collocated in absolute space with the primary pose but is aligned with the global frame (i.e., identity orientation). This is the pose used for generalized quantities (e.g., generalized inertia).
 
 ### Articulated bodies
 Articulated bodies (also known as multi-rigid bodies) are comprised of joints (derived from type `Jointd` or `Jointf`) and links (multiple pointers to `RigidBodyf' and `RigidBodyd` objects). Currently, all articulated bodies are of type `RCArticulatedBodyd` or `RCArticulatedBodyf`, meaning that the bodies are defined in reduced (aka minimal, independent) coordinates. Ravelin will eventually support articulated bodies defined purely in absolute coordinates (only for convenience). 
