@@ -6,7 +6,7 @@
 - reduced coordinates
 
 #### Implicit and explicit joint constraints
-Constraints for explicit joints never need to be considered directly; they are explicitly accounted for in the coordinates of an articulated body defined using independent coordinates. Implicit joint constraints are defined using equations that take the form **C(q) = 0**, where **q** is the independent coordinates of a rigid or multi-rigid body. 
+Constraints for explicit joints never need to be considered directly; they are explicitly accounted for in the coordinates of an articulated body defined using independent coordinates. Implicit joint constraints are defined using equations that take the form **C(q)=0**, where **q** is the independent coordinates of a rigid or multi-rigid body. 
 
 #### Joint types
 - Fixed: a joint that "welds" two rigid bodies together (highly efficient for articulated bodies defined in independent coordinates, highly inefficient when the joint is used for implicit constraints 
