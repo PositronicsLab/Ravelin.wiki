@@ -23,6 +23,6 @@ where M is the generalized inertia matrix, qdd is the generalized acceleration, 
 - Prismatic: a joint that admits one translational degree of freedom along an axis
 
 ### Dynamic bodies
-Every rigid body and every articulated body is derived from type 'DynamicBodyd' or 'DynamicBodyf'. 
+Every rigid body and every articulated body is derived from type `DynamicBodyd` or `DynamicBodyf`. 
 - every rigid body is a dynamic body
 - super bodies
