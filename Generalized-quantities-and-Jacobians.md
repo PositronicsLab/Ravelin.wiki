@@ -133,6 +133,21 @@ For a articulated body with `j` degrees-of-freedom admitted by the joint constra
 
 ### Jacobians
 
+Jacobians convert velocities from one set of coordinates to another. For example, Jacobians transform generalized velocities of a multi-rigid body to spatial velocities at a link. `DynamicBodyd` and `DynamicBodyf` objects all provide a method to compute Jacobians. The example below shows how to compute a velocity at a link in order to perform inverse kinematics with resolved motion rate control:
+
+    // performs a single iteration of Resolved Motion Rate Control
+    void calcIK_RMRC(boost::shared_ptr<RCArticulatedBodyd> body, const SVelocityd& dx, boost::shared_ptr<RigidBodyd> end_eff, Ravelin::VectorNd& q)
+    {
+      // compute the Jacobian at the current configuration
+      body->calc_jacobian(dx.pose, end_eff, J);
+      Ravelin::MatrixNd J;
+
+      // solve J*q = dx  (for simplicity of this example, we assume that J is square)
+      Ravelin::LinAlgd LA;
+      q = dx;
+      LA.solve_fast(J, q);
+    }
+
 ### Putting it together: example of Euler integration
 
     // integrates a dynamic body, whether rigid or multi-rigid, forward
