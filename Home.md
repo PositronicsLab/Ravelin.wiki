@@ -30,7 +30,14 @@ Ravelin wraps BLAS and LAPACK in place of Eigen.
 
 ### Why should you use Ravelin?
 You should use Ravelin if one or more of the following applies to you:
+* You are computing robot kinematics or dynamics
 * You want to reduce programming errors by catching frame (pose) mismatches
 * You want to use the most robust matrix/vector arithmetic and linear algebraic implementation available
-* You are computing robot kinematics or dynamics
 * You are programming for real-time systems (like control loops) and need to ensure that memory is not allocated during your real-time code
+
+### How does Ravelin compare to KDL?
+* Ravelin supports floating bases and kinematic loops (KDL does not)
+* Ravelin's dynamics computations are complete (KDL's are not)
+* KDL contains methods for trajectory formation (Ravelin does not)
+* KDL contains various methods for inverse kinematics using resolved motion rate control (Ravelin does not implement IK, though it provides the Jacobians necessary to do so)
+* KDL uses Eigen (Ravelin wraps BLAS/LAPACK)
