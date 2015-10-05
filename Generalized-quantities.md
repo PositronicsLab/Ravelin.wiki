@@ -2,17 +2,51 @@
 
 ### Generalized coordinates
 
-### Generalized velocities
+- for rigid bodies, generalized coordinates include orientation (7 coordinates)
+- for articulated bodies def'd in minimal coordinates (RCArticulatedBody types) with a fixed base, number of coordinates equivalent to number of joint degrees of freedom 
+- for articulated bodies def'd in minimal coordinates (RCArticulatedBody types) with a floating base, number of coordinates equivalent to number of joint degrees of freedom plus seven 
 
 ### Generalized accelerations
+- for rigid bodies, generalized accelerations will consist of six values (three linear accelerations and three angular accelerations)
+- for articulated bodies def'd in minimal coordinates (RCArticulatedBody types) with a floating base, number of acceleration values will be equal to number of joint degrees of freedom plus six
+
+### Generalized velocities
+Rigid body angular velocity components for rigid bodies and articulated bodies (defined in independent coordinates) can be represented using a three dimensional representation or using the time derivative of Euler parameters. The generalized velocity functions allow converting between these representations, as the code fragment below shows:
+
+    // integrate generalized coordinates forward
+    void integrate_position(boost::shared_ptr<Ravelin::DynamicBodyd> db, double dt)
+    {
+      Ravelin::VectorNd gc, gv;
+      db->get_generalized_coordinates_euler(gc);
+      db->get_generalized_velocity(Ravelin::DynamicBodyd::eEuler, gv);
+      gv *= dt;
+      gc += gv;
+      db->set_generalized_coordinates_euler(gc);
+    }
+
+    // integrate generalized velocity forward
+    void integrate_velocity(boost::shared_ptr<Ravelin::DynamicBodyd> db, double dt)
+    {
+      Ravelin::VectorNd gv, ga;
+      db->get_generalized_velocity(Ravelin::DynamicBodyd::eSpatial, gv);
+      db->get_generalized_acceleration(ga);
+      ga *= dt;
+      gv += ga;
+      db->set_generalized_velocity(Ravelin::DynamicBodyd::eSpatial, gv);
+    }
+
 
 ### Generalized inertias
+- layout of generalized inertias
 
 ### Generalized forces
+- layout of generalized forces
+- all external forces
 
 ### Putting it together: example of Euler integration
 
-    // integrates a dynamic body forward by applying gravitational forces along the 
+    // integrates a dynamic body, whether rigid or multi-rigid, forward
+    // the only external force acting on the body is gravitational force acting along the y axis
     void integrate_euler(boost::shared_ptr<Ravelin::DynamicBodyd> body, double dt)
     {
       const double G = 9.8;  // acceleration due to gravity
