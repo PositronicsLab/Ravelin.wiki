@@ -1,4 +1,5 @@
 ### Rigid bodies
+Rigid bodies (of type `RigidBodyd` and `RigidBodyf`) have three linear and three angular degrees of freedom (i.e., the bodies are defined in 3D). A rigid body object stores its position, orientation, velocity, acceleration, inertia, and forces acting upon it. Bodies can be disabled, meaning that they are considered to be fixed, giving them zero velocity and (effectively) infinite inertia.
 
 ### Articulated bodies
 Articulated bodies (also known as multi-rigid bodies) are comprised of joints and links (multiple rigid bodies). Currently, all articulated bodies are of type `RCArticulatedBodyd` or `RCArticulatedBodyf`, meaning that the bodies are defined in reduced (aka minimal, independent) coordinates. Ravelin will eventually support articulated bodies defined purely in absolute coordinates (only for convenience).
