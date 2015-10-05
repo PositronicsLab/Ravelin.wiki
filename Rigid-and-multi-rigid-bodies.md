@@ -10,10 +10,10 @@ Constraints for explicit joints never need to be considered directly; they are e
 
 When implicit constraints are used, the dynamics of multi-rigid bodies can no longer be modeled using ordinary differential equations: differential algebraic equations are necessary. The dynamics equations look like:
 
-    M*qdd = f + transpose(J)*F
+    M*qdd = f + J'*F
     C(q) = 0
 
-where M is the generalized inertia matrix, qdd is the generalized acceleration, f are the generalized external forces, J is the Jacobian of C, and F is the vector of constraint forces.
+where M is the generalized inertia matrix, qdd is the generalized acceleration, f are the generalized external forces, J is the Jacobian of C, ' is the transposition operator, and F is the vector of constraint forces.
 
 #### Joint types
 - Fixed: a joint that "welds" two rigid bodies together (highly efficient for articulated bodies defined in independent coordinates, highly inefficient when the joint is used for implicit constraints 
