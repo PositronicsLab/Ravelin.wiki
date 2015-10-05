@@ -24,5 +24,23 @@ where M is the generalized inertia matrix, qdd is the generalized acceleration, 
 
 ### Dynamic bodies
 Every rigid body and every articulated body is derived from type `DynamicBodyd` or `DynamicBodyf`. 
-- every rigid body is a dynamic body
-- super bodies
+All generalized quantity functions are defined for every dynamic body, meaning that dynamics can be computed for any body using matrix/vector arithmetic. For example:
+
+    void calculate_dynamics(boost::shared_ptr<Ravelin::DynamicBodyd> body)
+    {
+      // get the force and the inertia
+      Ravelin::VectorNd f;
+      Ravelin::MatrixNd M;
+      body->get_generalized_forces(f);
+      body->get_generalized_inertia(M);
+      
+      // the inertia matrix is symmetric, positive definite, so we apply a Cholesky factorization
+      LinAlgd::factor_chol(M);
+
+      // solve for the generalized accelerations
+      a = f;
+      LinAlgd::solve_chol_fast(M, a);
+    }
+
+#### "Super" bodies
+It is often convenient to get the "super" body of a DynamicBody. The super body for a rigid body is just the rigid body. The super body for a rigid body _that is a link of a multi-rigid body_ will return a pointer to the RCArticulatedBody. 
