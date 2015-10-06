@@ -116,10 +116,8 @@ For articulated bodies, the generalized inertia matrix will take the form:
 where `M` is defined above, `K` is another matrix (best described by Featherstone, 1987), and `H` is known as the "joint space inertia matrix".
 
 
-TODO: rigid body does not include inertial forces!
-
 ### Generalized forces
-Generalized forces comprise all forces acting on the "system" and will include gravitational forces, Coriolis forces, contact forces, and any other "externally" applied forces. For a single rigid body, the first three components of the generalized force vector will correspond to a force; the last three components will correspond to a torque:
+Generalized forces comprise all forces acting on the "system" and will include gravitational forces, contact forces, and any other "externally" applied forces as well as inertial forces and Coriolis forces. For a single rigid body, the first three components of the generalized force vector will correspond to a force; the last three components will correspond to a torque:
 
     void output_force(boost::shared_ptr<Ravelin::RigidBodyd> rb)
     {
@@ -129,7 +127,7 @@ Generalized forces comprise all forces acting on the "system" and will include g
       std::cout << "torque acting on the rigid body: " << f[3] << " " << f[4] << " " << f[5] << std::endl;
     }
 
-For a articulated body with `j` degrees-of-freedom admitted by the joint constraints, the first `j` components of the generalized force vector correspond to Coriolis forces, gravitational forces, etc.; _however, forces/torques applied directly to the joints are not accounted for in this vector_ (TODO: change this? affects inverse dynamics). For articulated bodies with floating bases only, the next three components correspond to the forces acting on the floating base and the final three components correspond to the torques acting on the floating base.
+For an articulated body with `j` degrees-of-freedom admitted by the joint constraints, the first `j` components of the generalized force vector correspond to Coriolis forces, gravitational forces, actuator forces, etc. For articulated bodies with floating bases only, the next three components correspond to the forces acting on the floating base and the final three components correspond to the torques acting on the floating base.
 
 ### Putting it together: example of Euler integration
 
