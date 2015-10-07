@@ -1,8 +1,5 @@
 ### Rigid bodies
 
-    #include <Ravelin/RigidBodyd.h>
-    #include <Ravelin/RigidBodyf.h>
-
 Rigid bodies (of type `RigidBodyd` and `RigidBodyf`) have three linear and three angular degrees of freedom (i.e., the bodies are defined in 3D). A rigid body object stores its position, orientation, velocity, acceleration, inertia, and forces acting upon it. Bodies can be disabled, meaning that they are considered to be fixed, giving them zero velocity and (effectively) infinite inertia.
 
 Each rigid body has a number of poses associated with it than be queried, or occasionally set:
@@ -10,10 +7,11 @@ Each rigid body has a number of poses associated with it than be queried, or occ
 - **inertial pose**: this point is defined at the center of mass on the rigid body. The inertial pose could be defined such that the inertia matrix becomes a diagonal matrix, but Ravelin does not currently attempt this (small) optimization.
 - **gc pose / mixed pose**: this pose is collocated in absolute space with the primary pose but is aligned with the global frame (i.e., identity orientation). This is the pose used for generalized quantities (e.g., generalized inertia).
 
-### Articulated bodies
+#### Header files
+    #include <Ravelin/RigidBodyd.h>
+    #include <Ravelin/RigidBodyf.h>
 
-    #include <Ravelin/RCArticulatedBodyd.h>
-    #include <Ravelin/RCArticulatedBodyf.h>
+### Articulated bodies
 
 Articulated bodies (also known as multi-rigid bodies) are comprised of joints (derived from type `Jointd` or `Jointf`) and links (multiple pointers to `RigidBodyf' and `RigidBodyd` objects). Currently, all articulated bodies are of type `RCArticulatedBodyd` or `RCArticulatedBodyf`, meaning that the bodies are defined in reduced (aka minimal/independent) coordinates. Ravelin will eventually support articulated bodies defined purely in absolute coordinates (only for convenience). 
 
@@ -72,3 +70,7 @@ All generalized quantity functions are defined for every dynamic body, meaning t
 It is often convenient to get the "super" body of a DynamicBody. The super body for a rigid body is just the rigid body. The super body for a rigid body _that is a link of a multi-rigid body_ will return a pointer to the RCArticulatedBody. See the following example:
 
     boost::shared_ptr<Ravelin::RCArticulatedBodyd> rcab = boost::dynamic_pointer_cast<Ravelin::RCArticulatedBodyd>(body->get_super_body());
+
+#### Header files
+    #include <Ravelin/RCArticulatedBodyd.h>
+    #include <Ravelin/RCArticulatedBodyf.h>
