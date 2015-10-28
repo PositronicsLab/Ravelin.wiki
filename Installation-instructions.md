@@ -11,7 +11,9 @@ $ sudo apt-get update
 $ sudo apt-get install ravelin
 ```
 
-if there are any missing dependencies (from older versions of ubuntu, add some of the older trusty sources) add these lines to `/etc/apt/sources.list`
+if there are any missing dependencies (from older versions of ubuntu), tell apt where to find packages from `trusty`:
+
+add these lines to `/etc/apt/sources.list`:
 
 ```
 #trusty sources
