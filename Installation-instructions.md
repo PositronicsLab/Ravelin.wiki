@@ -27,7 +27,15 @@ $ sudo apt-get update
 $ sudo apt-get install ravelin
 ```
 
-### Installing __Ravelin__ from source
+### Installing __Ravelin__ from source using Apt
+
+```
+$ sudo add-apt-repository ppa:gwu-positronics/ravelin
+$ sudo apt-get update
+$ sudo apt-get source --build ravelin
+```
+
+### Installing __Ravelin__ from *github* source
 
 #### The following packages are required for building from source:
 * cmake
@@ -39,10 +47,6 @@ $ sudo apt-get install ravelin
 The necessary packages can be installed on Linux using:
 
     $ sudo apt-get install cmake liblapack3-dev libatlas-dev libboost-dev libxml2-dev
-
-Or have apt handle building deps for you with
-
-    $ sudo apt-get source --build ravelin
 
 #### Download the source code
 You can then download the source from _Github_:
