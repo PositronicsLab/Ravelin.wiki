@@ -27,7 +27,7 @@ $ sudo apt-get update
 $ sudo apt-get install ravelin
 ```
 
-### Installing __Ravelin__ from source using Apt
+### Installing __Ravelin__ on Debian/Ubuntu from source
 
 ```
 $ sudo add-apt-repository ppa:gwu-positronics/ravelin
