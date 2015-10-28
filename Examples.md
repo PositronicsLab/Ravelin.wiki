@@ -4,7 +4,7 @@ All examples can be found in the `examples` directory under the Ravelin source c
 
     #include <iostream>
     #include <boost/shared_ptr.hpp>
-    #include "integrate.h"
+    #include "integrate.h"  // defined in the examples directory
     #include <Ravelin/RCArticulatedBodyd.h>
     #include <Ravelin/RevoluteJointd.h>
 
