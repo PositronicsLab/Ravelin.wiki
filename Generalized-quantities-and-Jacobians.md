@@ -48,6 +48,13 @@ The code below illustrates these two cases:
       }
     }
 
+#### How to find a component of the generalized velocity/force/acceleration vector that corresponds to a joint degree of freedom
+
+You can get the **starting index** (a joint may have more than one degree of freedom) into the generalized velocity/force/acceleration vector that corresponds to the desired joint by calling `Joint::get_index(.)`. 
+
+`RCArticulatedBodyd`/`RCArticulatedBodyf` _reserves the right to reorder the vectors of links and joints,_
+ so you should not rely upon the ordering of joints passed in to `RCArticulatedBodyd`/`RCArticulatedBodyf` to indicate the components of the generalized coordinates. 
+
 ### Generalized accelerations
 **For rigid bodies**, generalized accelerations are equivalent to _spatial_ accelerations: three components will correspond to linear acceleration and three components will correspond to angular accelerations. **For articulated bodies** defined in minimal coordinates (`RCArticulatedBodyf` and `RCArticulatedBodyd`) _with a floating base_ and possessing `j` joint degrees of freedom, the first `j` components of the generalized acceleration vector will correspond to the joint accelerations. The next three components will correspond to the linear acceleration, and the final three components will correspond to the angular acceleration:
 
