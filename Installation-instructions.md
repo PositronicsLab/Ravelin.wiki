@@ -11,6 +11,20 @@ $ sudo apt-get update
 $ sudo apt-get install ravelin
 ```
 
+if there are any missing dependencies (from older versions of ubuntu, add some of the older trusty sources) add these lines to `/etc/apt/sources.list`
+
+```
+#trusty sources
+deb http://us.archive.ubuntu.com/ubuntu trusty main universe 
+deb-src http://us.archive.ubuntu.com/ubuntu trusty main universe
+```
+
+and then retry installing:
+```
+$ sudo apt-get update
+$ sudo apt-get install ravelin
+```
+
 ### Installing __Ravelin__ from source
 
 #### The following packages are required for building from source:
@@ -23,6 +37,10 @@ $ sudo apt-get install ravelin
 The necessary packages can be installed on Linux using:
 
     $ sudo apt-get install cmake liblapack3-dev libatlas-dev libboost-dev libxml2-dev
+
+Or have apt handle building deps for you with
+
+    $ sudo apt-get source --build ravelin
 
 #### Download the source code
 You can then download the source from _Github_:
