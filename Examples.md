@@ -1,6 +1,7 @@
 All examples can be found in the `examples` directory under the Ravelin source code distribution.
 
-=== Integrating the dynamics of a block falling due to gravity ===
+### Integrating the dynamics of a block falling due to gravity
+
     #include <iostream>
     #include <boost/shared_ptr.hpp>
     #include <Ravelin/RigidBodyd.h>
