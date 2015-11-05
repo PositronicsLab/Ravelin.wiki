@@ -38,6 +38,8 @@ For articulated bodies defined in independent coordinates (`RCArticulatedBodyd` 
 - `eFeatherstone`: Featherstone's Articulated Body Algorithm. This is an algorithm that runs in linear time in the number of degrees of freedom of the articulated body.
 - `eCRB`: the Composite Rigid Body Algorithm. This is a cubic time algorithm (in the number of degrees of freedom of the articulated body), which is nevertheless often faster than the linear time Featherstone algorithm 
 
+The code contains an implementation of Featherstone's branch induced sparsity Cholesky factorization, _but it is disabled by default_. Our experience indicates that [LAPACK's SIMD computations result in faster Cholesky factorizations](http://positronicslab.github.io/assets/pdfs/simpar.pdf), even for highly branched bodies.  
+
 #### Dynamics computation frames
 Like the dynamics algorithms, dynamics can be computed in different frames. Particular frame choices will result in faster computations for certain bodies. Computation frame can be selected by calling the `set_computation_frame(.)` function for the body (rigid or articulated). The computation frame choices follow:
 - `eGlobal`: all calculations are computed with respect to a frame at the origin. This selection readily admits numerical errors as bodies move away from the origin.
