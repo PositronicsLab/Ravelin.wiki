@@ -4,7 +4,7 @@
 
 ### Installing __Ravelin__ on Debian/Ubuntu from binaries
 
-Add ppa gwu-positronics/ravelin to your software sources, update, and install __Ravelin__:
+1 Add ppa gwu-positronics/ravelin to your software sources, update, and install __Ravelin__:
 ```
 $ sudo add-apt-repository ppa:gwu-positronics/ravelin
 ```
@@ -17,12 +17,13 @@ deb http://ppa.launchpad.net/gwu-positronics/ravelin/ubuntu trusty main
 deb-src http://ppa.launchpad.net/gwu-positronics/ravelin/ubuntu trusty main
 ```
 
-then run command:
+2 then run command:
 
 ```
 $ sudo apt-get update
 ```
 
+3 installing __Ravelin__
 to install __Ravelin__ binaries, run command:
 ```
 $ sudo apt-get install ravelin
@@ -32,6 +33,10 @@ or only install all __Ravelin__ dependencies with:
 
 ```
 $ sudo apt-get build-dep ravelin
+```
+and then pull the github source files:
+```
+$ git clone https://github.com/PositronicsLab/Ravelin.git
 ```
 
 ## Debugging tips:
