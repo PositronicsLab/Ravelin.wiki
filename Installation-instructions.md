@@ -23,7 +23,8 @@ deb-src http://ppa.launchpad.net/gwu-positronics/ravelin/ubuntu trusty main
 $ sudo apt-get update
 ```
 
-3 installing __Ravelin__
+## 1 installing __Ravelin__
+
 to install __Ravelin__ binaries, run command:
 ```
 $ sudo apt-get install ravelin
