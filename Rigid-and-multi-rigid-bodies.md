@@ -81,6 +81,8 @@ It is often convenient to get the "super" body of a DynamicBody. The super body 
 
 Ravelin computes forward kinematics for a multi-rigid-body in a lazy fashion: poses are connected using relative references between links and joints. The connection network, shown below, appears complex but most users should never have to access this network directly: this diagram is only shown in case the programmer wishes to do something extraordinary (like change the kinematic structure after the multi-rigid-body has been setup). 
 
+[[https://github.com/PositronicsLab/Ravelin/tree/implicit-joints/docs/link-joint-frames.png|alt=pose network]]
+
 The network is built automatically using the `Joint::set_location(const VECTOR3 location&, boost::shared_ptr<RIGIDBODY> inboard, boost::shared_ptr<RIGIDBODY> outboard)` function.
 
 Ravelin throws `std::exception` if the programmer attempts to change this network (by, for example, manually changing the joint location via `Joint::set_location()`). If the programmer _does_ indeed wish to change the kinematic structure, that exception should be caught.
