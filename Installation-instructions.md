@@ -61,18 +61,20 @@ $ sudo apt-get update
 $ sudo apt-get source --build ravelin
 ```
 
-### Installing __Ravelin__ from *github* source
+### Installing __Ravelin__ from *github* source (OS X and Linux)
 
 #### The following packages are required for building from source:
 * cmake
-* BLAS (standard on OS X)
-* LAPACK (standard on OS X)
+* BLAS (currently part of a standard XCode install on OS X)
+* LAPACK (currently part of a standard XCode install on OS X)
 * libxml2
 * Boost
 
-The necessary packages can be installed on Linux using:
+The necessary packages can be installed on Ubuntu Linux using:
 
     $ sudo apt-get install cmake liblapack3-dev libatlas-dev libboost-dev libxml2-dev
+
+The necessary packages can be installed on OS X using [MacPorts](https://www.macports.org/), [Homebrew](http://brew.sh/), or even through readily available binaries.
 
 #### Download the source code
 You can then download the source from _Github_:
