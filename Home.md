@@ -4,7 +4,7 @@
 
 [Examples](Examples)
 
-[Documentation](Documentation)
+[Documentation](http://positronicslab.github.io/Ravelin/doxygen/index.html)
 
 # What is Ravelin?
 Ravelin is a C++ library for rigid body and multi-rigid body kinematics and dynamics.
